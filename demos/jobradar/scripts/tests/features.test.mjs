@@ -470,3 +470,67 @@ test('notes, plans, statuses and posting closure preserve each other across stal
 		/tracker first/
 	);
 });
+
+test('empty or malformed job caches rebuild without changing account records', async (t) => {
+	const { refresh } = await source('store');
+	t.mock.method(globalThis, 'fetch', async () => ({
+		ok: true,
+		json: async () => [
+			{
+				id: 'cache-recovery-job',
+				company_name: 'Example',
+				title: 'Software Engineer Intern',
+				url: 'https://example.com/intern',
+				locations: ['Remote'],
+				active: true,
+				date_posted: Math.floor(Date.now() / 1000) - 3600,
+			},
+		],
+	}));
+	for (const damaged of ['', '  ', '{"idx:', 'null', '[]', '{"idx:0":{"expires":0}}']) {
+		const client = fileClient();
+		const original = JSON.stringify({
+			resume: { value: 'Private source fixture', expires: 0 },
+		});
+		client.files.set('.jobradar/v1/user.json', original);
+		client.files.set('.jobradar/v1/jobs.json', damaged);
+		const report = await refresh(client, {
+			prefs: { levels: ['intern'], watched: [], maxAgeDays: 30 },
+		});
+		assert.equal(report.entries.length, 1);
+		assert.equal(report.firstRun, true);
+		assert.equal(report.wroteIndex, true);
+		assert.deepEqual(report.errors, []);
+		assert.ok(Object.keys(JSON.parse(client.files.get('.jobradar/v1/jobs.json'))).length > 0);
+		assert.equal(client.files.get('.jobradar/v1/user.json'), original);
+	}
+});
+
+test('malformed account snapshots and failed cache reads never authorize overwriting data', async () => {
+	for (const namespace of ['user', 'seen']) {
+		for (const damaged of ['', '{"profile":', 'null', '[]', '{"resume":{"expires":0}}']) {
+			const client = fileClient();
+			const path = `.jobradar/v1/${namespace}.json`;
+			client.files.set(path, damaged);
+			await assert.rejects(
+				dataStore(client, namespace).set('replacement', 'wrong', 0),
+				/preserved/
+			);
+			assert.equal(client.files.get(path), damaged);
+		}
+	}
+	const client = fileClient({ readError: 'Not authorized' });
+	await assert.rejects(dataStore(client, 'jobs').set('index', 'wrong', 0), /Not authorized/);
+	assert.equal(client.files.size, 0);
+});
+
+test('a damaged inner index is a cache miss while a damaged account record remains an error', async () => {
+	const client = fileClient();
+	const jobs = dataStore(client, 'jobs');
+	await jobs.set('idx:0', '{', 0);
+	assert.equal(await jobs.getJson('idx:0'), null);
+	const user = dataStore(client, 'user');
+	await user.set('profile', '{', 0);
+	await assert.rejects(user.getJson('profile'), /record "profile" is unreadable/);
+	assert.equal((await user.get('profile')).value, '{');
+});

@@ -16,7 +16,19 @@ function openStore(client: RocketRideClient, namespace: Namespace) {
 	let data: Snapshot;
 	const ready = client.fsReadString(storagePath(namespace)).then(
 		(text) => {
-			data = JSON.parse(text) as Snapshot;
+			try {
+				const snapshot: unknown = JSON.parse(text);
+				if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) throw new Error('Invalid snapshot');
+				for (const row of Object.values(snapshot)) {
+					if (!row || typeof row !== 'object' || typeof row.value !== 'string' || typeof row.expires !== 'number' || !Number.isFinite(row.expires)) throw new Error('Invalid record');
+				}
+				data = snapshot as Snapshot;
+			} catch {
+				// Jobs contain only rebuildable feed history and description caches.
+				// Never treat unreadable account data or authorization failures as empty.
+				if (namespace !== 'jobs') throw new Error(`Saved ${namespace} data in ${storagePath(namespace)} is unreadable. The existing file has been preserved.`);
+				data = {};
+			}
 		},
 		(error: unknown) => {
 			if (!/file not found|does not exist|ENOENT/i.test(String(error))) throw error;
@@ -94,7 +106,13 @@ function openStore(client: RocketRideClient, namespace: Namespace) {
 		},
 		async getJson<T>(key: string): Promise<T | null> {
 			const row = await r.get(key);
-			return row.value ? (JSON.parse(row.value) as T) : null;
+			if (!row.value) return null;
+			try {
+				return JSON.parse(row.value) as T;
+			} catch {
+				if (namespace === 'jobs') return null;
+				throw new Error(`Saved ${namespace} record "${key}" is unreadable. The existing file has been preserved.`);
+			}
 		},
 		setJson: (key: string, value: unknown, ttl: number, condition?: 'NX' | 'XX') => r.set(key, JSON.stringify(value), ttl, condition),
 		updateJson: <T>(key: string, update: (current: T | null) => T, ttl = 0) =>

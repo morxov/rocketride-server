@@ -72,7 +72,11 @@ fields. Older data loads without a migration. `storage.updateJson` serializes
 read-modify-write operations against the latest in-page snapshot to avoid losing
 one form's changes when another finishes saving. Notes, status changes and posting
 closure updates merge their own fields instead of replacing stale tracker records.
-Cross-page limits still apply.
+Cross-page limits still apply. Empty or malformed job-feed snapshots and JSON
+index records are treated as disposable cache misses and rebuilt on refresh.
+This can restart freshness history, but never resets saved applications or the
+resume. Unreadable user/seen snapshots and permission failures remain errors;
+failed reads cannot silently replace those account files.
 
 The writer adds `interview_prep`, `practice_feedback`, `outreach`, and
 `application_answer` tasks using the existing Gemini node. Its `project_id`

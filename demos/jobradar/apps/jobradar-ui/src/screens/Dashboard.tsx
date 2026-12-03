@@ -68,7 +68,7 @@ export const Dashboard: React.FC = () => {
 					{user.profile && (
 						<section className="jr-search-summary">
 							<div>
-								<h2>{fresh.length ? `${fresh.length} new ${fresh.length === 1 ? 'match' : 'matches'} for you` : 'Your job matches are ready to explore'}</h2>
+								<h2>{error && !result ? 'Job matches could not be loaded' : fresh.length ? `${fresh.length} new ${fresh.length === 1 ? 'match' : 'matches'} for you` : 'Your job matches are ready to explore'}</h2>
 								<p>Matched to your experience, with clear reasons for every recommendation.</p>
 							</div>
 							<div className="jr-summary-actions">
@@ -128,7 +128,7 @@ export const Dashboard: React.FC = () => {
 							noBodyPadding
 						>
 							{fresh.length === 0 ? (
-								<EmptyState title="You are caught up" description="New postings that match you pop up here and as a notification. Older matches are under Jobs > All matches." />
+								<EmptyState title={!result && (refreshing || error) ? (refreshing ? 'Checking job sources' : 'Job sources need another check') : 'You are caught up'} description={!result && (refreshing || error) ? 'Your saved applications are still available in Job Tracker. Use Check now to retry loading job matches.' : 'New postings that match you pop up here and as a notification. Older matches are under Jobs > All matches.'} />
 							) : (
 								<>
 									{fresh.slice(0, 6).map((j) => (

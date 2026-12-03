@@ -72,3 +72,26 @@ known fixture records and their related cache/reminder/stat entries.
 - Gmail remains disconnected at the user's request. OAuth consent, real inbox
   access, external calendar writes, mail delivery and automatic applications were
   outside this pass. Drafting does not send anything.
+
+## December 2, 2026: empty Cloud job cache
+
+The demo dashboard displayed `Unexpected end of JSON input`. SDK reads and file
+metadata confirmed `.jobradar/v1/jobs.json` existed with zero bytes. User and seen
+snapshots remained readable. The cause of the earlier truncation was not established.
+
+The storage reader now rebuilds empty/malformed job-cache snapshots and ignores
+malformed cached JSON index values. It validates snapshot rows and keeps unreadable
+user/seen files protected from writes. Authorization failures still propagate.
+The dashboard no longer describes an initial failed refresh as caught up.
+
+- 19 Node tests passed, including an actual refresh against a mocked public feed
+  starting with empty, truncated and structurally invalid snapshots.
+- TypeScript, script ESLint and Cloud build/private publication passed (registry v11).
+- Real Chrome screen control verified the recovered dashboard: 1,621 postings
+  checked, 67 matches, no JSON error, then another successful Check now refresh.
+- Post-refresh SDK comparison confirmed the original profile, resume, preferences,
+  career record and all three tracked applications were unchanged. The reconstructed
+  job cache was valid JSON. Private verification copies and probe files were removed.
+
+Rebuilding the disposable cache restarts its first-seen/repost history. This fix
+recovers that cache; it does not add cross-device locking or atomic file replacement.
