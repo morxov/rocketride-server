@@ -3,11 +3,13 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Button, Chip, ChipAdd, ConfirmDialog, DropZone, InputField, LabelValue, Section, StatusBadge, ToggleGroup } from 'shell';
-import { importResume, sampleResume } from '../lib/ai';
+import { Button, Chip, ChipAdd, ConfirmDialog, InputField, LabelValue, Section, StatusBadge, ToggleGroup } from 'shell';
+import { ProfileIntake } from './ProfileIntake';
+import { ProfileAnalysis } from './ProfileAnalysis';
+import { importedIdentity } from '../lib/workspace';
 import { DEFAULT_PREFS, prefsFromProfile, type Prefs, type Profile as ProfileT } from '../lib/match';
 import { detectBoard, SIMPLIFY_SOURCES, type Level } from '../lib/sources';
-import { replayRecent, resetAll, savePrefs, saveProfile, saveResume } from '../lib/store';
+import { replayRecent, resetAll, savePrefs, saveProfile, saveIdentity } from '../lib/store';
 import { toast, useApp } from '../state';
 import { Panel as Card, PageHeader as ContentHeader, s } from '../ui';
 import { Icon } from '../icons';
@@ -47,7 +49,6 @@ const ChipList: React.FC<{ items: string[]; onChange: (v: string[]) => void; add
 export const Profile: React.FC = () => {
 	const app = useApp();
 	const { client, user } = app;
-	const [importing, setImporting] = useState<string | null>(null);
 	const [prefs, setPrefs] = useState<Prefs>(user?.prefs ?? DEFAULT_PREFS);
 	const [slug, setSlug] = useState('');
 	const [detecting, setDetecting] = useState(false);
@@ -60,26 +61,13 @@ export const Profile: React.FC = () => {
 	if (!user || !client) return null;
 	const dirty = JSON.stringify(prefs) !== JSON.stringify(user.prefs);
 
-	const onFiles = async (files: FileList) => {
-		const file = Array.from(files).find((f) => /\.(pdf|docx?|txt|md)$/i.test(f.name));
-		if (!file) {
-			toast({ variant: 'error', title: 'Unsupported file', body: 'Drop a PDF, DOCX or TXT resume.' });
-			return;
-		}
-		setImporting(file.name);
-		try {
-			const { profile, text } = await importResume(client, file);
-			const nextPrefs = user.profile ? { ...prefs, roles: profile.target_roles.length ? profile.target_roles : prefs.roles, levels: [profile.level] } : prefsFromProfile(profile, prefs);
-			await Promise.all([saveProfile(client, profile), saveResume(client, text), savePrefs(client, nextPrefs)]);
-			app.patchUser((u) => ({ ...u, profile, resume: text, prefs: nextPrefs }));
-			setPrefs(nextPrefs);
-			toast({ variant: 'success', title: 'Resume imported', body: `${profile.skills.length} skills and ${profile.target_roles.length} target roles found. Checking jobs for you now.` });
-			void app.refreshNow();
-		} catch (e) {
-			toast({ variant: 'error', title: 'Import failed', body: e instanceof Error ? e.message : String(e) });
-		} finally {
-			setImporting(null);
-		}
+	const applyImport = async (value: ReturnType<typeof importedIdentity>) => {
+		const nextPrefs = user.profile ? prefs : prefsFromProfile(value.profile, prefs);
+		await saveIdentity(client, { ...value, prefs: nextPrefs });
+		app.patchUser((current) => ({ ...current, ...value, prefs: nextPrefs }));
+		setPrefs(nextPrefs);
+		toast({ variant: 'success', title: 'Profile saved', body: 'Your reviewed source is ready for analysis and tailored applications.' });
+		void app.refreshNow();
 	};
 
 	const savePrefsNow = async () => {
@@ -143,13 +131,13 @@ export const Profile: React.FC = () => {
 						<section className="jr-onboarding">
 							<div>
 								<h2>Less searching. More finding your fit.</h2>
-								<p>Add your resume and we’ll bring the relevant roles into focus, with clear reasons for every match.</p>
+								<p>Import your resume or LinkedIn profile text and we’ll bring the relevant roles into focus, with clear reasons for every match.</p>
 								<ol className="jr-steps">
 									<li>
-										<span>1</span>Add your resume
+										<span>1</span>Import your experience
 									</li>
 									<li>
-										<span>2</span>Set your preferences
+										<span>2</span>Review your profile
 									</li>
 									<li>
 										<span>3</span>Explore your matches
@@ -164,39 +152,24 @@ export const Profile: React.FC = () => {
 							</div>
 						</section>
 					)}
+					<ProfileIntake onApply={applyImport} />
+					<ProfileAnalysis />
 					<div className="jr-profile-grid">
-						<Card header="Your resume" headerActions={<span style={s.small}>{p ? 'Profile ready' : 'Start here'}</span>}>
-							{importing ? (
-								<div style={s.text}>Reading {importing}... this takes a few seconds.</div>
-							) : (
-								<>
-									<div className="jr-upload">
-										<DropZone title={p ? 'Drop a new resume to update' : 'Drop your resume here'} hint="or click to browse · PDF, DOCX or TXT" onFiles={(f) => void onFiles(f)} />
-									</div>
-									{!p && (
-										<div className="jr-sample">
-											<Button
-												variant="ghost"
-												onClick={() =>
-													void sampleResume()
-														.then((f) => {
-															const dt = new DataTransfer();
-															dt.items.add(f);
-															return onFiles(dt.files);
-														})
-														.catch((e) => toast({ variant: 'error', title: 'Sample failed', body: String(e) }))
-												}
-											>
-												Try it with a sample resume <Icon name="arrow" size={15} />
-											</Button>
-										</div>
+						<Card header="Your saved profile" headerActions={<span style={s.small}>{p ? 'Profile ready' : 'Import a source above'}</span>}>
+							{user.identity && (
+								<p style={s.small}>
+									Source: {user.identity.kind === 'linkedin' ? 'LinkedIn profile' : 'Resume'} · {user.identity.name}
+									{user.identity.url && (
+										<>
+											{' '}
+											·{' '}
+											<a style={s.link} href={user.identity.url} target="_blank" rel="noreferrer">
+												Open source profile
+											</a>
+										</>
 									)}
-								</>
+								</p>
 							)}
-							<div className="jr-upload-note">
-								<Icon name="shield" size={16} />
-								<span>Your resume is saved in your signed-in RocketRide workspace. The writer uses it to explain matches and tailor drafts.</span>
-							</div>
 							{p && (
 								<div style={{ marginTop: 12 }}>
 									<Section label="Profile">

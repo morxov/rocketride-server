@@ -1,8 +1,14 @@
 import React from 'react';
 
-export type IconName = 'dashboard' | 'jobs' | 'tracker' | 'assistant' | 'profile' | 'arrow' | 'check' | 'file' | 'refresh' | 'shield' | 'mail';
+export type IconName = 'dashboard' | 'jobs' | 'tracker' | 'assistant' | 'profile' | 'arrow' | 'check' | 'file' | 'refresh' | 'shield' | 'mail' | 'bell';
 
 const paths: Record<IconName, React.ReactNode> = {
+	bell: (
+		<>
+			<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+			<path d="M10 21h4" />
+		</>
+	),
 	dashboard: (
 		<>
 			<rect x="3" y="3" width="7" height="7" rx="2" />

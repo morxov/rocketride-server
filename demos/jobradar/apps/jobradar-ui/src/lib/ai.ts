@@ -9,7 +9,7 @@ import writerPipe from '../pipelines/writer.pipe';
 import type { Profile } from './match';
 import { dropToken, pipelineToken } from './pipelines';
 
-export const WRITER_VERSION = writerPipe.project_id;
+export const WRITER_VERSION = String(writerPipe.project_id);
 
 const sampleResumeUrl = new URL('../assets/sample-resume.pdf', import.meta.url).href;
 
@@ -66,7 +66,7 @@ export async function importResume(client: RocketRideClient, file: File): Promis
 	};
 }
 
-export type WriterTask = 'fit' | 'cover' | 'followup' | 'ask' | 'resume' | 'mail' | 'assistant' | 'interview_prep' | 'practice_feedback' | 'outreach' | 'application_answer';
+export type WriterTask = 'fit' | 'cover' | 'followup' | 'ask' | 'resume' | 'mail' | 'assistant' | 'interview_prep' | 'practice_feedback' | 'outreach' | 'application_answer' | 'profile_review' | 'cover_letter';
 
 /** Ask the writer pipeline for an explanation or a draft. Returns Markdown or plain text. */
 export async function write(client: RocketRideClient, task: WriterTask, facts: Record<string, unknown>): Promise<string> {

@@ -534,3 +534,115 @@ test('a damaged inner index is a cache miss while a damaged account record remai
 	await assert.rejects(user.getJson('profile'), /record "profile" is unreadable/);
 	assert.equal((await user.get('profile')).value, '{');
 });
+
+test('reviewed identity saves as one snapshot and failed saves preserve every original field', async () => {
+	const { saveIdentity } = await source('store');
+	const { importedIdentity, linkedinProfileUrl } = await source('workspace');
+	const client = fileClient();
+	const store = dataStore(client, 'user');
+	await store.setMany({ profile: '{"name":"Original"}', resume: 'Original resume', prefs: '{}' });
+	const original = client.files.get('.jobradar/v1/user.json');
+	const profile = {
+		name: ' Jordan Lee ',
+		headline: 'Student developer',
+		level: 'intern',
+		graduation: '2027',
+		skills: ['React', '', 'React'],
+		target_roles: ['engineer', ''],
+		locations: [],
+		evidence: [],
+	};
+	const value = importedIdentity(
+		profile,
+		'Built a React dashboard used by 200 students. '.repeat(3),
+		{
+			kind: 'linkedin',
+			name: 'profile.txt',
+			url: 'https://linkedin.com/in/jordan/?trk=example',
+			importedAt: 1,
+		}
+	);
+	client.failNext();
+	await assert.rejects(saveIdentity(client, { ...value, prefs: {} }), /Connection lost/);
+	assert.equal(client.files.get('.jobradar/v1/user.json'), original);
+	await saveIdentity(client, { ...value, prefs: {} });
+	assert.equal((await store.getJson('profile')).name, 'Jordan Lee');
+	assert.deepEqual((await store.getJson('profile')).skills, ['React']);
+	assert.equal((await store.getJson('identity')).url, 'https://www.linkedin.com/in/jordan');
+	assert.equal((await store.get('resume')).value, value.resume);
+	for (const url of [
+		'https://linkedin.com.evil.test/in/name',
+		'javascript:alert(1)',
+		'https://user:pass@linkedin.com/in/name',
+		'https://linkedin.com/company/example',
+	])
+		assert.throws(() => linkedinProfileUrl(url));
+	assert.throws(() => importedIdentity(profile, 'Short', value.identity), /80/);
+});
+
+test('profile reviews retain only supported evidence and bind analysis to source and target roles', async () => {
+	const { readProfileReview, profileReviewHash } = await source('workspace');
+	const sourceText = 'Built a React dashboard used by 200 students.';
+	const review = readProfileReview(
+		JSON.stringify({
+			summary: 'A useful project foundation.',
+			strengths: [
+				{ point: 'React', evidence: sourceText },
+				{ point: 'Invented', evidence: 'Led a team of 50 engineers.' },
+			],
+			improvements: [{ area: 'Context', action: 'Describe your own contribution.' }],
+		}),
+		sourceText,
+		['engineer'],
+		'writer-2'
+	);
+	assert.equal(review.strengths.length, 1);
+	assert.equal(review.writerVersion, 'writer-2');
+	assert.equal(review.contextHash, profileReviewHash(sourceText, ['engineer']));
+	assert.notEqual(review.contextHash, profileReviewHash(sourceText, ['designer']));
+	assert.notEqual(review.contextHash, profileReviewHash('Another source', ['engineer']));
+	assert.throws(() => readProfileReview('{}', sourceText, [], 'writer-2'), /incomplete/);
+});
+
+test('role alerts enforce freshness, preferences, deduplication and safe links', async () => {
+	const { appendRoleAlerts, normalizeAlerts } = await source('workspace');
+	const now = Date.now();
+	const base = {
+		fp: 'new',
+		title: 'Engineer',
+		company: 'Example',
+		url: 'https://example.com/job',
+		score: 90,
+		flags: [],
+		posted: now / 1000 - 60,
+	};
+	const settings = normalizeAlerts(null);
+	const jobs = [
+		base,
+		base,
+		{ ...base, fp: 'hidden' },
+		{ ...base, fp: 'low', score: 20 },
+		{ ...base, fp: 'old', posted: now / 1000 - 8 * 86400 },
+		{ ...base, fp: 'stale', flags: ['stale'] },
+		{ ...base, fp: 'future', posted: now / 1000 + 86400 },
+		{ ...base, fp: 'unsafe', url: 'javascript:alert(1)' },
+	];
+	const next = appendRoleAlerts(settings, jobs, new Set(['hidden']), now);
+	assert.deepEqual(
+		next.items.map((item) => item.fp),
+		['new']
+	);
+	assert.equal(next.items[0].readAt, 0);
+	assert.equal(appendRoleAlerts(next, jobs, new Set(['hidden']), now).items.length, 1);
+	assert.equal(
+		appendRoleAlerts({ ...settings, enabled: false }, [base], new Set(), now).items.length,
+		0
+	);
+	const dismissed = { ...next, items: [] };
+	assert.equal(appendRoleAlerts(dismissed, [base], new Set(), now).items.length, 0);
+	assert.equal(normalizeAlerts({ minScore: -10, maxAgeHours: 900 }).minScore, 60);
+	assert.equal(
+		normalizeAlerts({ items: [{ ...next.items[0], url: 'file:///tmp/private' }] }).items.length,
+		0
+	);
+});

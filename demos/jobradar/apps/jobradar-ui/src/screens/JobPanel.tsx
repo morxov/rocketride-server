@@ -13,6 +13,7 @@ import { STATUSES, cacheDescription, cacheFit, cachedDescription, cachedFit, pat
 import { toast, useApp } from '../state';
 import { JobFlags, s, scoreColor } from '../ui';
 import { Icon } from '../icons';
+import { CoverLetterEditor } from './CoverLetterEditor';
 import { ResumeEditor } from './ResumeEditor';
 import { ApplicationPlan } from './CareerForms';
 
@@ -98,7 +99,7 @@ export const JobPanel: React.FC<{ embedded?: boolean }> = ({ embedded }) => {
 	const manual = tracked?.fp.startsWith('manual-') ?? false;
 
 	useEffect(() => {
-		setTab('overview');
+		setTab(app.jobLaunch?.tab ?? 'overview');
 		setDesc(null);
 		setFit(null);
 		setDraft(null);
@@ -109,7 +110,7 @@ export const JobPanel: React.FC<{ embedded?: boolean }> = ({ embedded }) => {
 			.then((f) => f && setFit(f))
 			.catch(() => undefined);
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [openFp, client]);
+	}, [openFp, client, app.jobLaunch]);
 
 	if (!job || !user || !client)
 		return (
@@ -201,7 +202,7 @@ export const JobPanel: React.FC<{ embedded?: boolean }> = ({ embedded }) => {
 		{ id: 'overview', label: 'Overview' },
 		{ id: 'fit', label: 'Explain fit' },
 		{ id: 'resume', label: 'Resume' },
-		{ id: 'write', label: 'Drafts' },
+		{ id: 'write', label: 'Cover letter & drafts' },
 		{ id: 'track', label: tracked ? `Tracker: ${STATUSES.find((x) => x.id === tracked.status)?.label}` : 'Track' },
 	];
 
@@ -321,6 +322,8 @@ export const JobPanel: React.FC<{ embedded?: boolean }> = ({ embedded }) => {
 
 			{tab === 'write' && (
 				<PanelTabBody>
+					<CoverLetterEditor key={job.fp} fp={job.fp} title={job.title} company={job.company} loadDescription={loadDescription} />
+					<h3 style={{ marginTop: 28 }}>Short notes and follow-ups</h3>
 					<div style={{ ...s.row, margin: '8px 0 12px' }}>
 						<Button small disabled={!!busy} onClick={() => void draftText('cover')}>
 							{busy === 'cover' ? 'Writing...' : 'Cover note'}

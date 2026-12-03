@@ -2,6 +2,7 @@
 
 import type { RocketRideClient } from 'rocketride';
 import { DEFAULT_PREFS, passesFilters, scoreJob, type Prefs, type Profile, type ScoredJob } from './match';
+import { normalizeAlerts, type AlertData, type IdentitySource } from './workspace';
 import { dataStore } from './storage';
 import { normalizeCareer, type CareerData, type ChecklistItem } from './career';
 import { fetchJobs, isOnBoard, postingKey, type FetchReport, type Job } from './sources';
@@ -79,6 +80,8 @@ export interface Note {
 }
 
 export interface UserData {
+	identity: IdentitySource | null;
+	alerts: AlertData;
 	career: CareerData;
 	profile: Profile | null;
 	resume: string;
@@ -119,7 +122,7 @@ export async function loadUser(client: RocketRideClient): Promise<UserData> {
 	const [keys, seenKeys] = await Promise.all([user.scanAll(), seenNode.scanAll()]);
 
 	const pick = (prefix: string) => keys.filter((k) => k.startsWith(prefix));
-	const [profile, resume, prefs, appliedThisWeek, career] = await Promise.all([user.getJson<Profile>('profile'), user.get('resume').then((r) => r.value ?? ''), user.getJson<Prefs>('prefs'), user.get(`stat:applied:${isoWeek()}`).then((r) => Number(r.value ?? 0)), user.getJson<CareerData>('career')]);
+	const [profile, resume, prefs, appliedThisWeek, career, identity, alerts] = await Promise.all([user.getJson<Profile>('profile'), user.get('resume').then((r) => r.value ?? ''), user.getJson<Prefs>('prefs'), user.get(`stat:applied:${isoWeek()}`).then((r) => Number(r.value ?? 0)), user.getJson<CareerData>('career'), user.getJson<IdentitySource>('identity'), user.getJson<AlertData>('alerts')]);
 	const tracker = (await Promise.all(pick('app:').map((k) => user.getJson<TrackItem>(k)))).filter(Boolean) as TrackItem[];
 	const appReminders = await Promise.all(
 		pick('remind:').map(async (k) => {
@@ -146,6 +149,8 @@ export async function loadUser(client: RocketRideClient): Promise<UserData> {
 
 	return {
 		career: normalizeCareer(career),
+		identity,
+		alerts: normalizeAlerts(alerts),
 		profile,
 		resume,
 		prefs: { ...DEFAULT_PREFS, ...(prefs ?? {}) },
@@ -157,6 +162,9 @@ export async function loadUser(client: RocketRideClient): Promise<UserData> {
 		appliedThisWeek,
 	};
 }
+
+export const saveIdentity = (c: RocketRideClient, value: { profile: Profile; resume: string; identity: IdentitySource; prefs: Prefs }) => dataStore(c, 'user').setMany({ profile: JSON.stringify(value.profile), resume: value.resume, identity: JSON.stringify(value.identity), prefs: JSON.stringify(value.prefs) });
+export const changeAlerts = (c: RocketRideClient, update: (current: AlertData) => AlertData) => dataStore(c, 'user').updateJson<AlertData>('alerts', (current) => update(normalizeAlerts(current)));
 
 export const saveProfile = (c: RocketRideClient, p: Profile) => dataStore(c, 'user').setJson('profile', p, 0);
 export const saveResume = (c: RocketRideClient, text: string) => dataStore(c, 'user').set('resume', text.slice(0, 40000), 0);

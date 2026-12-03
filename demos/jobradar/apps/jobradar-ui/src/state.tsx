@@ -6,10 +6,11 @@
 import React, { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import type { RocketRideClient } from 'rocketride';
 import { useShellConnection } from 'shell';
+import { appendRoleAlerts } from './lib/workspace';
 import type { ScoredJob } from './lib/match';
-import { detectClosed, loadUser, markAllSeen, refresh, scoreAll, startSession, touchSession, writeDigest, type Entry, type RefreshResult, type TrackItem, type UserData } from './lib/store';
+import { changeAlerts, detectClosed, loadUser, markAllSeen, refresh, scoreAll, startSession, touchSession, writeDigest, type Entry, type RefreshResult, type TrackItem, type UserData } from './lib/store';
 
-export type View = 'dashboard' | 'jobs' | 'tracker' | 'assistant' | 'profile' | 'email' | 'career';
+export type View = 'dashboard' | 'jobs' | 'tracker' | 'assistant' | 'profile' | 'email' | 'career' | 'alerts';
 
 export interface Toast {
 	id: number;
@@ -32,6 +33,7 @@ interface State {
 	closedAlerts: TrackItem[];
 	view: View;
 	openFp: string | null;
+	jobLaunch: { tab?: 'resume' | 'write' } | null;
 }
 
 let state: State = {
@@ -47,6 +49,7 @@ let state: State = {
 	closedAlerts: [],
 	view: 'dashboard',
 	openFp: null,
+	jobLaunch: null,
 };
 const listeners = new Set<() => void>();
 
@@ -87,27 +90,44 @@ async function doRefresh(client: RocketRideClient, opts: { quiet?: boolean } = {
 	refreshing = true;
 	update({ refreshing: true, status: 'Checking job sources...', error: null });
 	try {
-		const user = state.user;
-		const r = await refresh(client, user);
+		const scanUser = state.user;
+		const r = await refresh(client, scanUser);
+		const user = state.user ?? scanUser;
 		const { entries, closedFps: _c, boardsChecked: _b, ...rest } = r;
 		state.entries = entries;
 		// First scan ever: there is no "last visit" worth comparing to, so show the last 3 days as new.
 		if (r.firstRun) state.since = Math.min(state.since, Math.floor(Date.now() / 1000) - 3 * 86400);
 		const jobs = scoreAll(entries, user, state.since);
-		const fresh = jobs.filter((j) => r.brandNew.has(j.fp) && j.score >= user.prefs.minScore);
 		const { closed, reopened } = await detectClosed(client, user, r);
 		const changed = [...closed, ...reopened];
 		const tracker = changed.length ? user.tracker.map((t) => changed.find((c) => c.fp === t.fp) ?? t) : user.tracker;
 		void touchSession(client, state.since).catch(() => undefined);
-		const nextUser = { ...user, tracker };
+		let alerts = state.user?.alerts ?? user.alerts;
+		let newAlerts = 0;
+		if (!r.firstRun) {
+			try {
+				const candidates = jobs.filter((job) => r.brandNew.has(job.fp));
+				if (candidates.length) {
+					const updated = await changeAlerts(client, (current) => {
+						const next = appendRoleAlerts(current, candidates, new Set([...(state.user ?? user).hidden, ...(state.user ?? user).tracker.map((item) => item.fp)]));
+						newAlerts = next.items.filter((item) => !current.items.some((old) => old.fp === item.fp)).length;
+						return next;
+					});
+					alerts = updated;
+				}
+			} catch (e) {
+				toast({ variant: 'warning', title: 'Role alerts could not be saved', body: String(e) });
+			}
+		}
+		const nextUser = { ...(state.user ?? user), tracker, alerts };
 		update({ user: nextUser, since: state.since, jobs, result: rest, closedAlerts: [...closed, ...state.closedAlerts.filter((a) => !reopened.some((o) => o.fp === a.fp))].slice(0, 5), status: '' });
 		await writeDigest(client, nextUser, jobs, r.stats);
 
-		if (fresh.length) {
-			const top = fresh[0];
-			toast({ variant: 'success', title: fresh.length === 1 ? 'New match' : `${fresh.length} new matches`, body: `${top.title} at ${top.company} (score ${top.score})${fresh.length > 1 ? ` and ${fresh.length - 1} more` : ''}`, fp: top.fp }, 15000);
+		if (newAlerts) {
+			const top = alerts.items[0];
+			toast({ variant: 'success', title: newAlerts === 1 ? 'New role alert' : `${newAlerts} new role alerts`, body: `${top.title} at ${top.company} (score ${top.score})${newAlerts > 1 ? ` and ${newAlerts - 1} more` : ''}`, fp: top.fp }, 15000);
 		} else if (!opts.quiet) {
-			toast({ variant: 'info', title: 'Up to date', body: `Checked ${r.scanned.toLocaleString()} postings. Nothing new since the last check.` }, 5000);
+			toast({ variant: 'info', title: 'Up to date', body: `Checked ${r.scanned.toLocaleString()} postings. No new alerts matched your preferences.` }, 5000);
 		}
 		for (const c of closed) toast({ variant: 'warning', title: 'Posting closed', body: `${c.title} at ${c.company} is no longer listed.`, fp: c.fp }, 15000);
 		if (r.errors.length) toast({ variant: 'warning', title: 'Some sources failed', body: r.errors.slice(0, 2).join('; ') }, 10000);
@@ -152,7 +172,7 @@ export function useApp() {
 		client: c,
 		isConnected,
 		setView: (view: View) => update({ view }),
-		openJob: (fp: string | null) => update({ openFp: fp }),
+		openJob: (fp: string | null, tab?: 'resume' | 'write') => update({ openFp: fp, jobLaunch: fp ? { tab } : null }),
 		refreshNow: useCallback(() => (c ? doRefresh(c) : Promise.resolve()), [c]),
 		reloadUser: useCallback(() => (c ? reloadUser(c) : Promise.resolve()), [c]),
 		/** Apply a local change to user data and rescore immediately (the file-store write is done by the caller). */

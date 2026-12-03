@@ -17,6 +17,10 @@ export const ResumeEditor: React.FC<{ fp: string; title: string; company: string
 	const source = user?.resume ?? '';
 	useEffect(() => {
 		let alive = true;
+		setSaved(null);
+		setText('');
+		setLoading(true);
+		setError('');
 		if (!client) return;
 		void dataStore(client, 'user')
 			.getJson<TailoredResume>(`tailored:${fp}`)
@@ -114,7 +118,7 @@ export const ResumeEditor: React.FC<{ fp: string; title: string; company: string
 							<label className="jr-field-label" htmlFor={`resume-${fp}`}>
 								Review and edit your resume
 							</label>
-							<textarea id={`resume-${fp}`} className="jr-resume-text" value={text} onChange={(e) => setText(e.target.value)} spellCheck />
+							<textarea id={`resume-${fp}`} className="jr-resume-text" disabled={busy} value={text} onChange={(e) => setText(e.target.value)} spellCheck />
 							<div style={{ ...s.row, marginTop: 12 }}>
 								<Button small disabled={busy || !text.trim() || text === saved.text} onClick={() => void save()}>
 									Save edits

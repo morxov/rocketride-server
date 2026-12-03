@@ -85,6 +85,46 @@ these tasks live against Cloud using fictional data. The test suite also covers
 calendar/CSV safety, stage-history math, manual capture, source quotes, and
 composed record updates.
 
+## Profile and application workspace (0.4.0)
+
+- **Profile > Start with your experience** accepts a resume file or pasted text,
+  or LinkedIn profile text/PDF with an optional profile URL. The URL is a reference,
+  not an authenticated LinkedIn connection or scraper. Imports are reviewed and
+  edited before saving. Source, profile, preferences and provenance commit in one
+  file snapshot; a failed save preserves the previous identity. Existing users keep
+  their selected search preferences.
+- **Profile > Profile analysis** identifies supported strengths and concrete next
+  improvements for target roles. Evidence quotes must occur in the imported text.
+  Saved reviews invalidate when the source, target roles or writer revision changes.
+- **Job details > Resume** continues to offer editable tailoring and export.
+  Switching source resumes now clears stale editor state before loading a version.
+- **Job details > Cover letter & drafts** offers a full editable letter, tone,
+  emphasis and word target, manual save, copy and TXT export. Saved letters are
+  tied to the source resume. Short cover notes and follow-ups remain available.
+- **Alerts** is an account-scoped inbox with enable/pause, minimum score, posting
+  age (24 hours/3 days/7 days), unread filtering and read state. Newly discovered
+  roles are filtered against hidden/tracked roles and staleness, deduplicated and
+  capped at 100 inbox items and 2,000 notified fingerprints. Initial scans and cache
+  rebuilds do not backfill alerts. Quick actions open a role, its Resume tab, or
+  its cover-letter editor. The source application link opens only on user action;
+  it does not mark the role applied or submit an application.
+
+Alerts use the existing ten-minute foreground poll, so the app must stay open.
+They are not real-time push or a background monitoring service. External/social
+channels are deferred by the user's choice. No mail or social messages are sent.
+
+`src/lib/workspace.ts` owns identity, profile-review, cover-letter and alert records
+and deterministic rules. `ProfileIntake.tsx`, `ProfileAnalysis.tsx`,
+`CoverLetterEditor.tsx` and `Alerts.tsx` implement the flows. New user-file keys are
+`identity`, `profile-review`, `letter:<job fp>` and `alerts`; absent keys normalize
+without migrating existing records. `storage.setMany` saves reviewed imports in
+one queued write. File-store concurrency limits above still apply.
+
+Both edited pipelines have new project IDs. The writer adds `profile_review` and
+`cover_letter`; the existing parser/profile pipeline also accepts supplied LinkedIn
+text. `scripts/check-jobradar-workspace.mjs` validates both and exercises extraction,
+profile review and cover letters on Cloud with fictional data.
+
 ## RocketRide nodes
 
 | Pipeline | Nodes | Purpose |

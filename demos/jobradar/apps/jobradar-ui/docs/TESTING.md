@@ -95,3 +95,38 @@ The dashboard no longer describes an initial failed refresh as caught up.
 
 Rebuilding the disposable cache restarts its first-seen/repost history. This fix
 recovers that cache; it does not add cross-device locking or atomic file replacement.
+
+## December 2, 2026: profile and application workspace (0.4.0)
+
+Published privately as registry v13 after a v12 screen-control pass and a small
+validation-message correction.
+
+- 22 Node tests and TypeScript checks passed. New tests cover reviewed identity
+  normalization, one-snapshot saves/rollback, LinkedIn URL validation, source-bound
+  profile review, evidence filtering, alert freshness, hidden/tracked exclusions,
+  unsafe links, pause and fingerprint deduplication.
+- `scripts/check-jobradar-workspace.mjs` validated the new profile and writer
+  revisions on Cloud with no errors/warnings. Fictional LinkedIn-style text
+  extraction, evidence-supported profile analysis and cover-letter generation passed.
+- Real Cloud screen control exercised invalid alert scores, preference save, pause,
+  unread filtering, and quick actions opening the correct Resume/letter tab.
+- A clearly named QA role was used for actual resume generation, cover-letter
+  generation, manual letter edits, save and reopen. Backing-file checks confirmed
+  the tailored resume, edited letter, read state, score preference and pause persisted.
+- Fictional pasted LinkedIn text reached the review screen. An empty reviewed name
+  was blocked, then the import was discarded. A stale validation message after
+  discard was corrected. Successful identity replacement was tested automatically,
+  rather than replacing the user's real source in the browser.
+- Profile analysis ran through the UI and displayed five source-verified quotes.
+  That useful source-bound review was retained. All fixture roles, documents,
+  alert rows, notification fingerprints and seen markers were removed. Original
+  source/profile, preferences, identity provenance, career records and tracked roles
+  were compared against the private pre-test snapshot and preserved.
+- The Profile flow fit a 390 px viewport without document overflow. Navigation can
+  scroll horizontally at narrow widths. Final screens were also checked at 768 px.
+
+Alerts require the app to stay open and use the ten-minute poll. There is no
+background push, social integration or automatic application submission. LinkedIn
+intake uses text/PDF supplied by the user; its URL field is reference metadata.
+Cover-letter word targets are advisory and over-target drafts show a word-count
+warning for manual editing. Human review remains necessary for every generated claim.

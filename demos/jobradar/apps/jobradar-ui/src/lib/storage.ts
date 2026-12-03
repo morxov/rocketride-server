@@ -114,6 +114,10 @@ function openStore(client: RocketRideClient, namespace: Namespace) {
 				throw new Error(`Saved ${namespace} record "${key}" is unreadable. The existing file has been preserved.`);
 			}
 		},
+		setMany: (values: Record<string, string>) =>
+			change(() => {
+				for (const [key, value] of Object.entries(values)) data[key] = { value, expires: 0 };
+			}),
 		setJson: (key: string, value: unknown, ttl: number, condition?: 'NX' | 'XX') => r.set(key, JSON.stringify(value), ttl, condition),
 		updateJson: <T>(key: string, update: (current: T | null) => T, ttl = 0) =>
 			change(() => {
