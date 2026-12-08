@@ -65,30 +65,26 @@
   ],
   "chapters": [
     {
-      "name": "Job matches",
-      "title": "Find relevant jobs.",
-      "detail": "Real companies, match scores, and freshness warnings.",
+      "name": "Discover",
+      "title": "Find roles that fit your experience.",
       "startMs": 0,
       "endMs": 12000
     },
     {
-      "name": "Explain fit",
-      "title": "Know why you match.",
-      "detail": "Compare each requirement with evidence from your resume.",
+      "name": "Understand",
+      "title": "See why a role is a match.",
       "startMs": 12000,
       "endMs": 26000
     },
     {
-      "name": "Resume tailoring",
-      "title": "Tailor your resume.",
-      "detail": "Review an editable draft, check keywords, and export.",
+      "name": "Prepare",
+      "title": "Make your resume role-specific.",
       "startMs": 26000,
       "endMs": 42000
     },
     {
-      "name": "Interview update",
-      "title": "Turn email into progress.",
-      "detail": "Review an interview invitation, then confirm its tracker update.",
+      "name": "Track",
+      "title": "Turn interview emails into next steps.",
       "startMs": 42000,
       "endMs": 60000
     }
@@ -109,6 +105,45 @@
       "endMs": 41500
     }
   ],
+  "captionLayout": {
+    "background": "#f4f7fa",
+    "app": {
+      "x": 176,
+      "y": 32,
+      "width": 1568,
+      "height": 882
+    },
+    "footerHeight": 148,
+    "footerY": 932,
+    "captionLeft": 176,
+    "captionRight": 1744,
+    "checks": [
+      {
+        "id": "feature-0",
+        "fits": true,
+        "width": 1280,
+        "height": 42
+      },
+      {
+        "id": "feature-1",
+        "fits": true,
+        "width": 1280,
+        "height": 42
+      },
+      {
+        "id": "feature-2",
+        "fits": true,
+        "width": 1280,
+        "height": 42
+      },
+      {
+        "id": "feature-3",
+        "fits": true,
+        "width": 1280,
+        "height": 42
+      }
+    ]
+  },
   "renderer": "OpenScreen 2.4.0 native compositor",
   "seconds": 60,
   "width": 1920,
@@ -119,5 +154,5 @@
   "cursorClicks": 8,
   "cursorFollowingZooms": 0,
   "zoomRegions": 2,
-  "sizeBytes": 3810975
+  "sizeBytes": 2944808
 }

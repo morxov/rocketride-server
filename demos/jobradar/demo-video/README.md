@@ -8,6 +8,13 @@ Two gentle manual zooms emphasize the fit explanation and finished resume.
 Cursor motion blur, click bounce, and automatic camera following are disabled.
 The output is 1920 × 1080 at 30 fps, with no audio track.
 
+Captions use a fixed footer below the app: a small chapter label, one short
+left-aligned headline, and a four-part progress indicator. `caption-layout.mjs`
+defines the cyan accent, system headline font, monospace chapter labels, and
+shared alignment. The app occupies a 1568 × 882 area at (176, 32); the footer
+begins at y=932, leaving an 18-pixel gap. The exporter checks that every headline
+fits on one line. The footer remains still while the app zooms.
+
 The [editable OpenScreen project](output/highlights/jobradar.openscreen), edited
 source, pointer telemetry, [storyboard](output/highlights/storyboard.jpg) and
 [verification](output/highlights/verification.json) are included. Keep the project
@@ -18,7 +25,7 @@ exporter resolves the source path for the current computer.
 The existing JobRadar screens and RocketRide shell components provide the UI.
 `?walkthrough` renders the app directly, with a small demo disclosure. OpenScreen
 adds the finished frame, smooth cursor and restrained camera movement. FFmpeg
-places a short feature title and explanation in the footer for each chapter.
+places the chapter label and feature headline in the reserved footer.
 Five selected shots from the verified browser recording form the four chapters.
 The footage plays at its original speed, with cuts between selected moments.
 

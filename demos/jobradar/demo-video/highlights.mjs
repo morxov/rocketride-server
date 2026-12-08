@@ -21,10 +21,10 @@ const shots = [
 	{ name: 'email-update', sourceStartMs: 210333, durationMs: 18000 },
 ];
 const chapters = [
-	{ name: 'Job matches', title: 'Find relevant jobs.', detail: 'Real companies, match scores, and freshness warnings.', startMs: 0, endMs: 12000 },
-	{ name: 'Explain fit', title: 'Know why you match.', detail: 'Compare each requirement with evidence from your resume.', startMs: 12000, endMs: 26000 },
-	{ name: 'Resume tailoring', title: 'Tailor your resume.', detail: 'Review an editable draft, check keywords, and export.', startMs: 26000, endMs: 42000 },
-	{ name: 'Interview update', title: 'Turn email into progress.', detail: 'Review an interview invitation, then confirm its tracker update.', startMs: 42000, endMs: 60000 },
+	{ name: 'Discover', title: 'Find roles that fit your experience.', startMs: 0, endMs: 12000 },
+	{ name: 'Understand', title: 'See why a role is a match.', startMs: 12000, endMs: 26000 },
+	{ name: 'Prepare', title: 'Make your resume role-specific.', startMs: 26000, endMs: 42000 },
+	{ name: 'Track', title: 'Turn interview emails into next steps.', startMs: 42000, endMs: 60000 },
 ];
 const telemetry = JSON.parse(await readFile(path.join(source, 'jobradar-recording.mp4.cursor.json'), 'utf8'));
 const sourceVerification = JSON.parse(await readFile(path.join(source, 'verification.json'), 'utf8'));

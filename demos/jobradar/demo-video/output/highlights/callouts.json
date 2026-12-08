@@ -1,31 +1,31 @@
 [
   {
     "id": "feature-0",
+    "chapter": "Discover",
     "startMs": 0,
     "endMs": 12000,
-    "textContent": "Find relevant jobs.",
-    "detail": "Real companies, match scores, and freshness warnings."
+    "textContent": "Find roles that fit your experience."
   },
   {
     "id": "feature-1",
+    "chapter": "Understand",
     "startMs": 12000,
     "endMs": 26000,
-    "textContent": "Know why you match.",
-    "detail": "Compare each requirement with evidence from your resume."
+    "textContent": "See why a role is a match."
   },
   {
     "id": "feature-2",
+    "chapter": "Prepare",
     "startMs": 26000,
     "endMs": 42000,
-    "textContent": "Tailor your resume.",
-    "detail": "Review an editable draft, check keywords, and export."
+    "textContent": "Make your resume role-specific."
   },
   {
     "id": "feature-3",
+    "chapter": "Track",
     "startMs": 42000,
     "endMs": 60000,
-    "textContent": "Turn email into progress.",
-    "detail": "Review an interview invitation, then confirm its tracker update."
+    "textContent": "Turn interview emails into next steps."
   },
   {
     "id": "demo-disclosure",

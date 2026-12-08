@@ -7,9 +7,9 @@
   "editor": {
     "wallpaper": "#e9edf5",
     "wallpaperMotion": "none",
-    "padding": 40,
+    "padding": 0,
     "borderRadius": 16,
-    "shadowIntensity": 0.35,
+    "shadowIntensity": 0,
     "backgroundBlur": 0,
     "motionBlurAmount": 0,
     "depthOfField": false,

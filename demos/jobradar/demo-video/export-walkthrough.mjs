@@ -4,6 +4,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { chromium } from 'playwright';
+import { highlightLayout, highlightCaptionHtml } from './caption-layout.mjs';
 
 const run = (name, args, options = {}) => new Promise((resolve, reject) => {
 	const child = spawn(name, args, { stdio: 'inherit', ...options });
@@ -59,12 +60,12 @@ const quickLabels = [
 	[33000, 40000, 'Guidance with your search in context.'],
 	[40000, 45000, 'See your progress. Keep moving.'],
 ].map(([startMs, endMs, text], index) => ({ id: `label-${index}`, startMs, endMs, type: 'text', content: text, textContent: text, space: 'frame', position: { x: 7.5, y: 94.5 }, size: { width: 85, height: 4.5 }, style: { fontSize: 28, fontFamily: 'Inter', fontWeight: 'bold', color: '#263b48', backgroundColor: 'transparent', textAlign: 'center', fontStyle: 'normal', textDecoration: 'none', textAnimation: 'fade' }, zIndex: 10 }));
-const labels = calm ? verification.chapters.map((chapter, index) => ({ id: `feature-${index}`, startMs: chapter.startMs, endMs: chapter.endMs, textContent: chapter.title, detail: chapter.detail })) : quickLabels;
+const labels = calm ? verification.chapters.map((chapter, index) => ({ id: `feature-${index}`, chapter: chapter.name, startMs: chapter.startMs, endMs: chapter.endMs, textContent: chapter.title, detail: chapter.detail })) : quickLabels;
 labels.push({ id: 'demo-disclosure', startMs: 0, endMs: durationMs, textContent: 'Employer snapshots: Dec 8, 2026 · Fictional applicant & activity · Recorded AI' });
 const project = {
 	version: 2,
 	media: { screenVideoPath: path.join(output, rawName), cursorCaptureMode: 'editable-overlay' },
-	editor: { wallpaper: '#e9edf5', wallpaperMotion: 'none', padding: calm ? 40 : 30, borderRadius: 16, shadowIntensity: .35, backgroundBlur: 0, motionBlurAmount: calm ? 0 : .18, depthOfField: false, frame: 'none', aspectRatio: '16:9', formatFollowCursor: false, cursorTheme: 'default', cursorSize: calm ? 1.5 : 1.8, cursorSmoothing: .2, cursorMotionBlur: calm ? 0 : .2, cursorClickBounce: calm ? 0 : .9, cursorAlwaysArrow: true, autoFocusAll: false, autoZoomEnabled: !calm, zoomRegions: zooms, annotationRegions: [], trimRegions: [], speedRegions: [], exportFormat: 'mp4', exportQuality: 'good' },
+	editor: { wallpaper: '#e9edf5', wallpaperMotion: 'none', padding: highlights ? 0 : calm ? 40 : 30, borderRadius: 16, shadowIntensity: highlights ? 0 : .35, backgroundBlur: 0, motionBlurAmount: calm ? 0 : .18, depthOfField: false, frame: 'none', aspectRatio: '16:9', formatFollowCursor: false, cursorTheme: 'default', cursorSize: calm ? 1.5 : 1.8, cursorSmoothing: .2, cursorMotionBlur: calm ? 0 : .2, cursorClickBounce: calm ? 0 : .9, cursorAlwaysArrow: true, autoFocusAll: false, autoZoomEnabled: !calm, zoomRegions: zooms, annotationRegions: [], trimRegions: [], speedRegions: [], exportFormat: 'mp4', exportQuality: 'good' },
 };
 const projectName = 'jobradar.openscreen';
 await writeFile(path.join(output, projectName), JSON.stringify(project, null, 2) + '\n');
@@ -86,12 +87,27 @@ try { await access(chrome); } catch {
 const browser = await chromium.launch({ executablePath: chrome, headless: true });
 const captionPage = await browser.newPage({ viewport: { width: 1920, height: 80 } });
 const pngs = [];
+const captionChecks = [];
 try {
 	for (let i = 0; i < labels.length; i++) {
 		const label = labels[i];
 		const disclosure = label.id === 'demo-disclosure';
+		if (highlights && !disclosure) {
+			await captionPage.setViewportSize({ width: 1920, height: highlightLayout.footerHeight });
+			await captionPage.setContent(highlightCaptionHtml(i, labels.length - 1));
+			await captionPage.locator('.title').evaluate((el, text) => { el.textContent = text; }, label.textContent);
+			await captionPage.locator('.kicker').evaluate((el, text) => { el.textContent = text; }, `${String(i + 1).padStart(2, '0')} / ${String(labels.length - 1).padStart(2, '0')}   ${label.chapter}`);
+			await captionPage.evaluate(() => document.fonts.ready);
+			const fit = await captionPage.locator('.title').evaluate(el => ({ fits: el.scrollWidth <= el.clientWidth && el.scrollHeight <= 42, width: el.scrollWidth, height: el.scrollHeight }));
+			if (!fit.fits) throw new Error(`Caption does not fit its safe area: ${label.textContent}`);
+			captionChecks.push({ id: label.id, ...fit });
+			const file = path.join(work, `callout-${i}.png`);
+			await captionPage.screenshot({ path: file, omitBackground: true });
+			pngs.push(file);
+			continue;
+		}
 		await captionPage.setViewportSize({ width: 1920, height: disclosure ? 32 : calm ? 104 : 80 });
-		await captionPage.setContent(`<html><style>html,body{margin:0;background:transparent;width:100%;height:100%}body{display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}.caption{max-width:1580px;color:${disclosure ? '#647584' : '#263b48'};font-size:${disclosure ? 11 : 28}px;font-weight:${disclosure ? 400 : 600};line-height:1.2;background:rgba(233,237,245,.97);padding:${disclosure ? '4px 8px' : '10px 18px'};border-radius:7px;text-align:center}.detail{display:block;font-size:20px;font-weight:400;margin-top:7px;color:#465c69}</style><body><div class="caption"><span class="title"></span></div></body></html>`);
+		await captionPage.setContent(`<html><style>html,body{margin:0;background:transparent;width:100%;height:100%}body{display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif}.caption{max-width:1580px;color:${disclosure ? '#647584' : '#263b48'};font-size:${disclosure ? 11 : 28}px;font-weight:${disclosure ? 400 : 600};line-height:1.2;background:${highlights ? 'transparent' : 'rgba(233,237,245,.97)'};padding:${disclosure ? '4px 8px' : '10px 18px'};border-radius:7px;text-align:center}.detail{display:block;font-size:20px;font-weight:400;margin-top:7px;color:#465c69}</style><body><div class="caption"><span class="title"></span></div></body></html>`);
 		await captionPage.locator('.title').evaluate((el, text) => { el.textContent = text; }, label.textContent);
 		if (label.detail) await captionPage.locator('.caption').evaluate((el, text) => { const detail = document.createElement('span'); detail.className = 'detail'; detail.textContent = text; el.append(detail); }, label.detail);
 		const file = path.join(work, `callout-${i}.png`);
@@ -109,7 +125,10 @@ encode.push('-threads', '1', '-f', 'concat', '-safe', '0', '-i', captionFile, '-
 // OpenScreen can round a 60-second source down by one frame. Hold the last
 // frame briefly before the exact output trim so the highlight has 1,800 frames.
 const finish = highlights ? ',fps=30,tpad=stop_mode=clone:stop_duration=0.1' : '';
-encode.push('-filter_complex', `[0:v][1:v]overlay=x=0:y=H-h[captioned];[captioned][2:v]overlay=x=0:y=0${finish}[film]`, '-map', '[film]', '-c:v', 'libx264', '-crf', calm ? '18' : '16', '-preset', 'medium', '-threads', '4', '-pix_fmt', 'yuv420p', '-an', '-t', String(durationSeconds), '-movflags', '+faststart', destination);
+const app = highlightLayout.app;
+const stage = highlights ? `[0:v]scale=${app.width}:${app.height},pad=1920:1080:${app.x}:${app.y}:color=${highlightLayout.background}[stage];` : '';
+const base = highlights ? 'stage' : '0:v';
+encode.push('-filter_complex', `${stage}[${base}][1:v]overlay=x=0:y=H-h[captioned];[captioned][2:v]overlay=x=0:y=0${finish}[film]`, '-map', '[film]', '-c:v', 'libx264', '-crf', calm ? '18' : '16', '-preset', 'medium', '-threads', '4', '-pix_fmt', 'yuv420p', '-an', '-t', String(durationSeconds), '-movflags', '+faststart', destination);
 await run('ffmpeg', encode);
 await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', calm ? '3' : '4.7', '-i', destination, '-frames:v', '1', path.join(output, 'poster.jpg')]);
 await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', destination, '-vf', `fps=${15 / durationSeconds},scale=480:270,tile=5x3`, '-frames:v', '1', path.join(output, 'storyboard.jpg')]);
@@ -117,5 +136,5 @@ const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams'
 const video = probe.streams.find(stream => stream.codec_type === 'video');
 if (probe.streams.some(stream => stream.codec_type === 'audio') || Math.abs(Number(probe.format.duration) - durationSeconds) > .1 || video.width !== 1920 || video.height !== 1080) throw new Error('The export must be silent, 1920 × 1080, and preserve the complete take.');
 if (highlights && (Number(probe.format.duration) !== 60 || Number(video.nb_frames) !== 1800)) throw new Error('The highlight must be exactly 60 seconds at 30 fps.');
-await writeFile(path.join(output, 'verification.json'), JSON.stringify({ ...verification, renderer: 'OpenScreen 2.4.0 native compositor', seconds: Number(probe.format.duration), width: video.width, height: video.height, fps: video.r_frame_rate, audioTracks: 0, cursorSamples: samples.length, cursorClicks: clicks.length, cursorFollowingZooms: zooms.filter(zoom => zoom.focusMode === 'auto').length, zoomRegions: zooms.length, sizeBytes: (await stat(destination)).size }, null, 2) + '\n');
+await writeFile(path.join(output, 'verification.json'), JSON.stringify({ ...verification, ...(highlights ? { captionLayout: { ...highlightLayout, checks: captionChecks } } : {}), renderer: 'OpenScreen 2.4.0 native compositor', seconds: Number(probe.format.duration), width: video.width, height: video.height, fps: video.r_frame_rate, audioTracks: 0, cursorSamples: samples.length, cursorClicks: clicks.length, cursorFollowingZooms: zooms.filter(zoom => zoom.focusMode === 'auto').length, zoomRegions: zooms.length, sizeBytes: (await stat(destination)).size }, null, 2) + '\n');
 console.log(`Finished: ${destination}`);
