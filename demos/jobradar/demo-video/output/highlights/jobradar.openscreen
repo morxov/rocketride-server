@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "media": {
+    "screenVideoPath": "/Users/aidenbuck/Documents/ChatGPT/jobradar/demos/jobradar/demo-video/output/highlights/jobradar-recording.mp4",
+    "cursorCaptureMode": "editable-overlay"
+  },
+  "editor": {
+    "wallpaper": "#e9edf5",
+    "wallpaperMotion": "none",
+    "padding": 40,
+    "borderRadius": 16,
+    "shadowIntensity": 0.35,
+    "backgroundBlur": 0,
+    "motionBlurAmount": 0,
+    "depthOfField": false,
+    "frame": "none",
+    "aspectRatio": "16:9",
+    "formatFollowCursor": false,
+    "cursorTheme": "default",
+    "cursorSize": 1.5,
+    "cursorSmoothing": 0.2,
+    "cursorMotionBlur": 0,
+    "cursorClickBounce": 0,
+    "cursorAlwaysArrow": true,
+    "autoFocusAll": false,
+    "autoZoomEnabled": false,
+    "zoomRegions": [
+      {
+        "id": "reading-fit",
+        "startMs": 19000,
+        "endMs": 24500,
+        "focus": {
+          "cx": 0.72,
+          "cy": 0.52
+        },
+        "focusMode": "manual",
+        "source": "manual",
+        "depth": 1
+      },
+      {
+        "id": "reading-resume-editor",
+        "startMs": 33500,
+        "endMs": 40500,
+        "focus": {
+          "cx": 0.72,
+          "cy": 0.52
+        },
+        "focusMode": "manual",
+        "source": "manual",
+        "depth": 1
+      }
+    ],
+    "annotationRegions": [],
+    "trimRegions": [],
+    "speedRegions": [],
+    "exportFormat": "mp4",
+    "exportQuality": "good"
+  }
+}

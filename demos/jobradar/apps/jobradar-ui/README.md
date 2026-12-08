@@ -9,7 +9,7 @@ and run locally or on RocketRide Cloud **without a Redis node**.
 
 ## Interface
 
-The [calm, silent product walkthrough](../../demo-video/README.md) reuses these
+The [one-minute, silent feature demo](../../demo-video/README.md) reuses these
 screens with public employer snapshots, a fictional applicant's activity, and
 recorded writer output in an isolated in-memory account. Its source, seed data,
 cursor capture, OpenScreen project and finished MP4 live in `../../demo-video/`.

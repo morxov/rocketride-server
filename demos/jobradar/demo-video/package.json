@@ -8,6 +8,7 @@
 		"capture": "node capture.mjs",
 		"render": "python3 render.py",
 		"walkthrough": "node walkthrough.mjs",
+		"highlights": "node highlights.mjs",
 		"export-walkthrough": "node export-walkthrough.mjs"
 	},
 	"devDependencies": {

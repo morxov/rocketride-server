@@ -17,9 +17,11 @@ async function executable() {
 	throw new Error('Install OpenScreen 2.4+ or set OPENSCREEN_EXE to its executable.');
 }
 const openscreen = await executable();
+const highlights = process.argv.includes('--highlights');
 const calm = !process.argv.includes('--quick');
-const work = path.resolve(calm ? '.work/calm' : '.work/walkthrough');
-const output = path.resolve(calm ? 'output/calm' : 'output/walkthrough');
+const variant = highlights ? 'highlights' : calm ? 'calm' : 'walkthrough';
+const work = path.resolve(`.work/${variant}`);
+const output = path.resolve(`output/${variant}`);
 await mkdir(work, { recursive: true });
 await mkdir(output, { recursive: true });
 const rawName = 'jobradar-recording.mp4';
@@ -34,7 +36,7 @@ const durationMs = verification.durationMs ?? 45000;
 const durationSeconds = durationMs / 1000;
 const samples = JSON.parse(await readFile(path.join(output, `${rawName}.cursor.json`), 'utf8')).samples;
 const clicks = samples.filter(point => point.interactionType === 'click');
-if (clicks.length < 25) throw new Error('The tour is missing its recorded cursor clicks.');
+if (clicks.length < (highlights ? 5 : 25)) throw new Error('The tour is missing its recorded cursor clicks.');
 
 const quickZooms = [
 	[4500, 7200, .74, .4, 2],
@@ -44,7 +46,7 @@ const quickZooms = [
 	[34900, 39300, .52, .52, 2],
 	[41200, 43800, .52, .5, 1],
 ].map(([startMs, endMs, cx, cy, depth], index) => ({ id: `focus-${index}`, startMs, endMs, focus: { cx, cy }, focusMode: index === 5 ? 'manual' : 'auto', source: 'manual', depth }));
-const zooms = calm ? ['fit', 'resume-editor', 'cover-letter'].map(name => {
+const zooms = calm ? (verification.zoomHolds ?? ['fit', 'resume-editor', 'cover-letter']).map(name => {
 	const hold = verification.readingHolds.find(item => item.name === name);
 	if (!hold) throw new Error(`Missing reading pause for ${name}`);
 	return { id: `reading-${name}`, startMs: hold.startMs + 1000, endMs: hold.endMs - 1000, focus: { cx: .72, cy: .52 }, focusMode: 'manual', source: 'manual', depth: 1 };
@@ -101,15 +103,19 @@ try {
 const captionList = labels.filter(label => label.id !== 'demo-disclosure').map((label, index) => `file '${pngs[index].replaceAll("'", "'\\''")}'\nduration ${((label.endMs - label.startMs) / 1000).toFixed(4)}`).join('\n');
 const captionFile = path.join(work, 'captions.ffconcat');
 await writeFile(captionFile, `${captionList}\nfile '${pngs.at(-2).replaceAll("'", "'\\''")}'\n`);
-const destination = path.join(output, calm ? 'jobradar-calm-demo.mp4' : 'jobradar-cursor-demo.mp4');
+const destination = path.join(output, highlights ? 'jobradar-60s-demo.mp4' : calm ? 'jobradar-calm-demo.mp4' : 'jobradar-cursor-demo.mp4');
 const encode = ['-y', '-hide_banner', '-loglevel', 'error', '-filter_complex_threads', '2', '-threads', '1', '-i', native];
 encode.push('-threads', '1', '-f', 'concat', '-safe', '0', '-i', captionFile, '-loop', '1', '-framerate', '30', '-threads', '1', '-i', pngs.at(-1));
-encode.push('-filter_complex', '[0:v][1:v]overlay=x=0:y=H-h[captioned];[captioned][2:v]overlay=x=0:y=0[film]', '-map', '[film]', '-c:v', 'libx264', '-crf', calm ? '18' : '16', '-preset', 'medium', '-threads', '4', '-pix_fmt', 'yuv420p', '-an', '-t', String(durationSeconds), '-movflags', '+faststart', destination);
+// OpenScreen can round a 60-second source down by one frame. Hold the last
+// frame briefly before the exact output trim so the highlight has 1,800 frames.
+const finish = highlights ? ',fps=30,tpad=stop_mode=clone:stop_duration=0.1' : '';
+encode.push('-filter_complex', `[0:v][1:v]overlay=x=0:y=H-h[captioned];[captioned][2:v]overlay=x=0:y=0${finish}[film]`, '-map', '[film]', '-c:v', 'libx264', '-crf', calm ? '18' : '16', '-preset', 'medium', '-threads', '4', '-pix_fmt', 'yuv420p', '-an', '-t', String(durationSeconds), '-movflags', '+faststart', destination);
 await run('ffmpeg', encode);
 await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', calm ? '3' : '4.7', '-i', destination, '-frames:v', '1', path.join(output, 'poster.jpg')]);
 await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', destination, '-vf', `fps=${15 / durationSeconds},scale=480:270,tile=5x3`, '-frames:v', '1', path.join(output, 'storyboard.jpg')]);
 const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', destination], { encoding: 'utf8' }));
 const video = probe.streams.find(stream => stream.codec_type === 'video');
 if (probe.streams.some(stream => stream.codec_type === 'audio') || Math.abs(Number(probe.format.duration) - durationSeconds) > .1 || video.width !== 1920 || video.height !== 1080) throw new Error('The export must be silent, 1920 × 1080, and preserve the complete take.');
+if (highlights && (Number(probe.format.duration) !== 60 || Number(video.nb_frames) !== 1800)) throw new Error('The highlight must be exactly 60 seconds at 30 fps.');
 await writeFile(path.join(output, 'verification.json'), JSON.stringify({ ...verification, renderer: 'OpenScreen 2.4.0 native compositor', seconds: Number(probe.format.duration), width: video.width, height: video.height, fps: video.r_frame_rate, audioTracks: 0, cursorSamples: samples.length, cursorClicks: clicks.length, cursorFollowingZooms: zooms.filter(zoom => zoom.focusMode === 'auto').length, zoomRegions: zooms.length, sizeBytes: (await stat(destination)).size }, null, 2) + '\n');
 console.log(`Finished: ${destination}`);

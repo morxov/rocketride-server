@@ -1,0 +1,36 @@
+[
+  {
+    "id": "feature-0",
+    "startMs": 0,
+    "endMs": 12000,
+    "textContent": "Find relevant jobs.",
+    "detail": "Real companies, match scores, and freshness warnings."
+  },
+  {
+    "id": "feature-1",
+    "startMs": 12000,
+    "endMs": 26000,
+    "textContent": "Know why you match.",
+    "detail": "Compare each requirement with evidence from your resume."
+  },
+  {
+    "id": "feature-2",
+    "startMs": 26000,
+    "endMs": 42000,
+    "textContent": "Tailor your resume.",
+    "detail": "Review an editable draft, check keywords, and export."
+  },
+  {
+    "id": "feature-3",
+    "startMs": 42000,
+    "endMs": 60000,
+    "textContent": "Turn email into progress.",
+    "detail": "Review an interview invitation, then confirm its tracker update."
+  },
+  {
+    "id": "demo-disclosure",
+    "startMs": 0,
+    "endMs": 60000,
+    "textContent": "Employer snapshots: Dec 8, 2026 · Fictional applicant & activity · Recorded AI"
+  }
+]

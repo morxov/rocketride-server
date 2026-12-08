@@ -1,16 +1,16 @@
-# JobRadar: calm product walkthrough
+# JobRadar: one-minute feature demo
 
-The [finished silent MP4](output/calm/jobradar-calm-demo.mp4) is a continuous
-6-minute, 52-second walkthrough rendered with OpenScreen 2.4.0. Its 16 feature
-chapters include 25 reading pauses totaling 4 minutes, 55 seconds. Each feature gets
-a stationary reading pause. The cursor moves slowly, and only three gentle
-manual zooms emphasize the fit explanation, resume editor, and cover letter.
+The [finished silent MP4](output/highlights/jobradar-60s-demo.mp4) is exactly
+60 seconds. Four focused chapters show job discovery, fit explanations, resume
+tailoring, and confirming an interview update from recruiting email. Each chapter
+lasts 12 to 18 seconds, with short captions and normal-speed cursor movement.
+Two gentle manual zooms emphasize the fit explanation and finished resume.
 Cursor motion blur, click bounce, and automatic camera following are disabled.
 The output is 1920 × 1080 at 30 fps, with no audio track.
 
-The [editable OpenScreen project](output/calm/jobradar.openscreen), source
-take, pointer telemetry, [storyboard](output/calm/storyboard.jpg) and
-[verification](output/calm/verification.json) are included. Keep the project
+The [editable OpenScreen project](output/highlights/jobradar.openscreen), edited
+source, pointer telemetry, [storyboard](output/highlights/storyboard.jpg) and
+[verification](output/highlights/verification.json) are included. Keep the project
 beside its recording and cursor sidecar when moving it between computers. The
 callout text and timing are stored separately in `callouts.json`. Re-running the
 exporter resolves the source path for the current computer.
@@ -18,8 +18,9 @@ exporter resolves the source path for the current computer.
 The existing JobRadar screens and RocketRide shell components provide the UI.
 `?walkthrough` renders the app directly, with a small demo disclosure. OpenScreen
 adds the finished frame, smooth cursor and restrained camera movement. FFmpeg
-places a short feature title and explanation in the footer for each chapter. There
-are no slideshow cuts or prerecorded stills in this version.
+places a short feature title and explanation in the footer for each chapter.
+Five selected shots from the verified browser recording form the four chapters.
+The footage plays at its original speed, with cuts between selected moments.
 
 ## Data and isolation
 
@@ -46,34 +47,35 @@ are no slideshow cuts or prerecorded stills in this version.
   submits applications. The production app source and pipeline definitions are
   imported unchanged.
 
-In walkthrough mode, the selected Figma role starts outside the fictional
+In the full source walkthrough, the selected Figma role starts outside the fictional
 tracker. The recording actually saves it, marks it applied, exports its tailored
 resume, captures another real role by URL, then confirms an interview update from
 the fictional email. The final workspace contains 13 tracked roles. Existing
 fictional interviews remain linked to a different tracked application until the
 tour selects Figma explicitly for practice.
 
-## Story and pacing
+## One-minute story
 
-| Chapter | On screen |
+| Time | On screen |
 |---|---|
-| Getting started | Dashboard, job search, freshness filter, real Figma role |
-| Understanding and applying | Fit explanation, tailored resume, keyword coverage, TXT download, cover letter, application plan |
-| Managing applications | Tracker, manual job capture, fictional email review, confirmed interview update |
-| Staying prepared | Alert inbox, networking outreach, interview schedule, calendar download, practice feedback |
-| Personal guidance | Saved answer bank, search assistant, resume intake, source-grounded profile analysis |
-| Progress | Funnel analytics, weekly goal, application cadence |
+| 00:00 to 00:12 | Real Figma role, match score, freshness warning, selected posting |
+| 00:12 to 00:26 | Generate a fit explanation and read the supporting resume evidence |
+| 00:26 to 00:42 | Generate a tailored resume, check keywords, review the editable result and export controls |
+| 00:42 to 01:00 | Review an interview invitation and confirm the proposed tracker update |
 
-`calm-storyboard.mjs` defines the chapter order and reading time. Reading pauses
-range from 4 seconds for a confirmation to 25 seconds for the fit explanation.
-Longer content is split into separate views for the match evidence, gaps, and letter ending.
-Actions and scrolling happen between those pauses. The final duration follows the
-actual capture clock instead of squeezing the story into 45 seconds. Exact
-chapter boundaries and reading intervals are stored in `verification.json`.
-Long documents remain editable in the app; the walkthrough demonstrates the
-feature and gives time to read the visible content.
+`highlights.mjs` defines the source shots, chapter captions, and cursor timing.
+It keeps the normal-speed actions and selected reading pauses from the full
+take, then renders through OpenScreen. Exact source ranges, playback speed,
+chapter boundaries, and export checks are stored in `verification.json`.
 
-## Reproduce the cursor walkthrough
+## Reproduce the one-minute demo
+
+With this folder's dependencies, Chromium, FFmpeg, and OpenScreen installed as
+described below, run `node highlights.mjs`. It uses the checked-in source recording
+and cursor track in `output/calm/`, so no app server, account, or new capture is
+needed. `node export-walkthrough.mjs --highlights` re-exports the edited source.
+
+## Reproduce the full source walkthrough
 
 Use the parent JobRadar workspace's installed application dependencies. Install
 the separate film tooling with `pnpm install --ignore-workspace` in this folder.
@@ -118,10 +120,12 @@ no provider credentials.
 
 ## Earlier versions
 
+The full 6-minute, 52-second walkthrough remains in `output/calm/`. Its 16 chapters
+and 25 reading pauses are defined in `calm-storyboard.mjs`.
 The faster 45-second cursor walkthrough remains in `output/walkthrough/`. Add
 `--quick` to both walkthrough scripts to reproduce that choreography. The earlier
 still-image montage remains at `output/jobradar-45s.mp4`; its `capture.mjs` and
-`render.py` scripts are retained. The calm walkthrough is the current deliverable.
+`render.py` scripts are retained. The one-minute feature demo is the current deliverable.
 
 ## Public sources
 

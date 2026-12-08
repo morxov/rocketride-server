@@ -1,0 +1,123 @@
+{
+  "mode": "highlights",
+  "durationMs": 60000,
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "scale": 1,
+  "source": "output/calm/jobradar-recording.mp4",
+  "sourceResult": {
+    "applications": 13,
+    "stages": [
+      "interview",
+      "saved",
+      "assessment",
+      "applied",
+      "offer",
+      "closed"
+    ],
+    "primaryStatus": "interview"
+  },
+  "errors": [],
+  "external": [],
+  "shots": [
+    {
+      "name": "matches",
+      "sourceStartMs": 20000,
+      "durationMs": 12000,
+      "startMs": 0,
+      "endMs": 12000,
+      "speed": 1
+    },
+    {
+      "name": "fit",
+      "sourceStartMs": 32933,
+      "durationMs": 14000,
+      "startMs": 12000,
+      "endMs": 26000,
+      "speed": 1
+    },
+    {
+      "name": "resume-generation",
+      "sourceStartMs": 76767,
+      "durationMs": 6000,
+      "startMs": 26000,
+      "endMs": 32000,
+      "speed": 1
+    },
+    {
+      "name": "resume-editor",
+      "sourceStartMs": 94200,
+      "durationMs": 10000,
+      "startMs": 32000,
+      "endMs": 42000,
+      "speed": 1
+    },
+    {
+      "name": "email-update",
+      "sourceStartMs": 210333,
+      "durationMs": 18000,
+      "startMs": 42000,
+      "endMs": 60000,
+      "speed": 1
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Job matches",
+      "title": "Find relevant jobs.",
+      "detail": "Real companies, match scores, and freshness warnings.",
+      "startMs": 0,
+      "endMs": 12000
+    },
+    {
+      "name": "Explain fit",
+      "title": "Know why you match.",
+      "detail": "Compare each requirement with evidence from your resume.",
+      "startMs": 12000,
+      "endMs": 26000
+    },
+    {
+      "name": "Resume tailoring",
+      "title": "Tailor your resume.",
+      "detail": "Review an editable draft, check keywords, and export.",
+      "startMs": 26000,
+      "endMs": 42000
+    },
+    {
+      "name": "Interview update",
+      "title": "Turn email into progress.",
+      "detail": "Review an interview invitation, then confirm its tracker update.",
+      "startMs": 42000,
+      "endMs": 60000
+    }
+  ],
+  "zoomHolds": [
+    "fit",
+    "resume-editor"
+  ],
+  "readingHolds": [
+    {
+      "name": "fit",
+      "startMs": 18000,
+      "endMs": 25500
+    },
+    {
+      "name": "resume-editor",
+      "startMs": 32500,
+      "endMs": 41500
+    }
+  ],
+  "renderer": "OpenScreen 2.4.0 native compositor",
+  "seconds": 60,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "audioTracks": 0,
+  "cursorSamples": 410,
+  "cursorClicks": 8,
+  "cursorFollowingZooms": 0,
+  "zoomRegions": 2,
+  "sizeBytes": 3810975
+}
