@@ -1,21 +1,24 @@
-# JobRadar: cursor-following product demo
+# JobRadar: calm product walkthrough
 
-The [finished silent MP4](output/walkthrough/jobradar-cursor-demo.mp4) is a
-continuous 45-second walkthrough rendered with OpenScreen 2.4.0. It follows
-recorded cursor movements and clicks with smooth zooms, cursor motion blur and
-click bounce. The output is 1920 × 1080 at 30 fps, with no audio track.
+The [finished silent MP4](output/calm/jobradar-calm-demo.mp4) is a continuous
+6-minute, 52-second walkthrough rendered with OpenScreen 2.4.0. Its 16 feature
+chapters include 25 reading pauses totaling 4 minutes, 55 seconds. Each feature gets
+a stationary reading pause. The cursor moves slowly, and only three gentle
+manual zooms emphasize the fit explanation, resume editor, and cover letter.
+Cursor motion blur, click bounce, and automatic camera following are disabled.
+The output is 1920 × 1080 at 30 fps, with no audio track.
 
-The [editable OpenScreen project](output/walkthrough/jobradar.openscreen), source
-take, pointer telemetry, [storyboard](output/walkthrough/storyboard.jpg) and
-[verification](output/walkthrough/verification.json) are included. Keep the project
+The [editable OpenScreen project](output/calm/jobradar.openscreen), source
+take, pointer telemetry, [storyboard](output/calm/storyboard.jpg) and
+[verification](output/calm/verification.json) are included. Keep the project
 beside its recording and cursor sidecar when moving it between computers. The
 callout text and timing are stored separately in `callouts.json`. Re-running the
 exporter resolves the source path for the current computer.
 
 The existing JobRadar screens and RocketRide shell components provide the UI.
 `?walkthrough` renders the app directly, with a small demo disclosure. OpenScreen
-adds the finished frame, smooth cursor and camera movement. FFmpeg places the
-short callouts on the final frame so they stay fixed during pans. There
+adds the finished frame, smooth cursor and restrained camera movement. FFmpeg
+places a short feature title and explanation in the footer for each chapter. There
 are no slideshow cuts or prerecorded stills in this version.
 
 ## Data and isolation
@@ -50,19 +53,25 @@ the fictional email. The final workspace contains 13 tracked roles. Existing
 fictional interviews remain linked to a different tracked application until the
 tour selects Figma explicitly for practice.
 
-## Story
+## Story and pacing
 
-| Time | On screen |
+| Chapter | On screen |
 |---|---|
-| 00:00 to 00:07 | Dashboard, job search, freshness filter, real Figma role, fit explanation |
-| 00:07 to 00:16 | Tailored resume, keyword coverage, TXT download, cover letter and application plan |
-| 00:16 to 00:25 | Tracker, actual manual job capture, fictional email review and confirmed update |
-| 00:25 to 00:33 | Alert inbox, networking outreach, interview schedule and practice feedback |
-| 00:33 to 00:40 | Saved answer bank, search assistant and source-grounded profile analysis |
-| 00:40 to 00:45 | Funnel analytics, weekly goal and application cadence |
+| Getting started | Dashboard, job search, freshness filter, real Figma role |
+| Understanding and applying | Fit explanation, tailored resume, keyword coverage, TXT download, cover letter, application plan |
+| Managing applications | Tracker, manual job capture, fictional email review, confirmed interview update |
+| Staying prepared | Alert inbox, networking outreach, interview schedule, calendar download, practice feedback |
+| Personal guidance | Saved answer bank, search assistant, resume intake, source-grounded profile analysis |
+| Progress | Funnel analytics, weekly goal, application cadence |
 
-This is an overview of the main feature areas. The runtime does not allow a
-thorough explanation of every setting or time to read entire documents.
+`calm-storyboard.mjs` defines the chapter order and reading time. Reading pauses
+range from 4 seconds for a confirmation to 25 seconds for the fit explanation.
+Longer content is split into separate views for the match evidence, gaps, and letter ending.
+Actions and scrolling happen between those pauses. The final duration follows the
+actual capture clock instead of squeezing the story into 45 seconds. Exact
+chapter boundaries and reading intervals are stored in `verification.json`.
+Long documents remain editable in the app; the walkthrough demonstrates the
+feature and gives time to read the visible content.
 
 ## Reproduce the cursor walkthrough
 
@@ -77,23 +86,24 @@ the OpenScreen executable; the exporter also checks `/Applications` and
    `http://127.0.0.1:4178`. Keep this process running.
 2. In a second terminal in this folder, run `node walkthrough.mjs --rehearse`
    to verify the UI choreography without recording.
-3. `node walkthrough.mjs` captures a continuous 45-second take at 3200 × 1800
+3. `node walkthrough.mjs` captures a continuous take at 1440 × 810
    and logs the pointer positions, clicks and releases. Frames are timed by the
    capture clock, so loading, scrolling and page transitions stay in the video.
 4. `node export-walkthrough.mjs` writes a portable project and exports through
-   OpenScreen's native compositor, with five cursor-following zooms and a
-   gentle closing zoom on the analytics. It adds frame-anchored callouts with
+   OpenScreen's native compositor, with three gentle manual zooms. It adds
+   frame-anchored chapter callouts with
    FFmpeg, removes the silent AAC track and compresses the result at high quality
    for sharing, then creates the poster, storyboard and verification report.
 
 Capture fails on browser errors, external browser requests, missing targets,
 missed timing, a failed manual capture or an unconfirmed tracker update. The last
-result must hold for at least two seconds. Export verifies the pointer track,
-1080p resolution, 45-second duration and zero audio tracks. Temporary frames,
+result must hold for at least two seconds. Capture checks the viewport geometry
+and every requested reading pause. Export verifies the pointer track,
+1080p resolution, full recorded duration and zero audio tracks. Temporary frames,
 checks, downloads and the intermediate native export stay ignored in `.work/`.
 Only the intentional source take and deliverables are tracked in `output/`.
 
-`walkthrough.mjs` uses the headless high-resolution capture technique documented
+`walkthrough.mjs` uses the headless browser capture technique documented
 by [OpenScreen](https://getopenscreen.com/docs/ai-editing/) and its
 [CLI](https://getopenscreen.com/docs/cli/). The app's supported v2 project format
 and cursor sidecar are created directly; no Codex plugin configuration or user
@@ -106,11 +116,12 @@ requests, with no account-file writes. `--reuse-snapshots` preserves the employe
 snapshots and records fresh writer output. Rendering the checked-in data requires
 no provider credentials.
 
-## Earlier montage
+## Earlier versions
 
-The earlier still-image montage remains at `output/jobradar-45s.mp4`; its
-`capture.mjs` and `render.py` scripts are retained. The cursor walkthrough above is
-the current deliverable.
+The faster 45-second cursor walkthrough remains in `output/walkthrough/`. Add
+`--quick` to both walkthrough scripts to reproduce that choreography. The earlier
+still-image montage remains at `output/jobradar-45s.mp4`; its `capture.mjs` and
+`render.py` scripts are retained. The calm walkthrough is the current deliverable.
 
 ## Public sources
 

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "feature-0",
+    "startMs": 0,
+    "endMs": 8959,
+    "textContent": "A clear place to start.",
+    "detail": "New matches, upcoming follow-ups, and application progress in one workspace."
+  },
+  {
+    "id": "feature-1",
+    "startMs": 8959,
+    "endMs": 32945,
+    "textContent": "Find relevant opportunities.",
+    "detail": "Search real company listings. Review match scores, freshness warnings, and merged sources."
+  },
+  {
+    "id": "feature-2",
+    "startMs": 32945,
+    "endMs": 76770,
+    "textContent": "Understand the match.",
+    "detail": "See which experience supports the role, and which requirements still need review."
+  },
+  {
+    "id": "feature-3",
+    "startMs": 76770,
+    "endMs": 104221,
+    "textContent": "Make your experience relevant.",
+    "detail": "Create an editable version for this role. Check keywords without inventing skills or experience."
+  },
+  {
+    "id": "feature-4",
+    "startMs": 104221,
+    "endMs": 140970,
+    "textContent": "Start with a role-specific draft.",
+    "detail": "Review and edit the letter before using it. Short cover notes and follow-up drafts are also available."
+  },
+  {
+    "id": "feature-5",
+    "startMs": 140970,
+    "endMs": 155651,
+    "textContent": "Keep the next steps clear.",
+    "detail": "Save the role, record your application, and organize deadlines, priorities, and preparation tasks."
+  },
+  {
+    "id": "feature-6",
+    "startMs": 155651,
+    "endMs": 168618,
+    "textContent": "See every application stage.",
+    "detail": "Follow roles from Saved through Interview and Offer, with notes, reminders, and CSV export."
+  },
+  {
+    "id": "feature-7",
+    "startMs": 168618,
+    "endMs": 189350,
+    "textContent": "Bring a role from any job board.",
+    "detail": "Save its public URL and description so the posting stays available in your workspace."
+  },
+  {
+    "id": "feature-8",
+    "startMs": 189350,
+    "endMs": 230029,
+    "textContent": "Turn an update into a next step.",
+    "detail": "Read a sample interview invitation, review the proposed change, then confirm the tracker update."
+  },
+  {
+    "id": "feature-9",
+    "startMs": 230029,
+    "endMs": 244299,
+    "textContent": "Keep relevant roles in view.",
+    "detail": "Set score and age preferences. Review saved alerts and jump to a role, resume, or cover letter."
+  },
+  {
+    "id": "feature-10",
+    "startMs": 244299,
+    "endMs": 269181,
+    "textContent": "Follow up thoughtfully.",
+    "detail": "Keep contacts and follow-up dates together. Draft outreach from your own experience for review."
+  },
+  {
+    "id": "feature-11",
+    "startMs": 269181,
+    "endMs": 319912,
+    "textContent": "Arrive with a plan.",
+    "detail": "Keep interview dates, download a calendar event, and practice using evidence from your resume."
+  },
+  {
+    "id": "feature-12",
+    "startMs": 319912,
+    "endMs": 336074,
+    "textContent": "Reuse your strongest examples.",
+    "detail": "Save application answers, adapt them to a role, and copy or download the version you have reviewed."
+  },
+  {
+    "id": "feature-13",
+    "startMs": 336074,
+    "endMs": 359408,
+    "textContent": "Ask with your search in context.",
+    "detail": "Get guidance based on your matches, applications, and reminders, with you deciding what happens next."
+  },
+  {
+    "id": "feature-14",
+    "startMs": 359408,
+    "endMs": 393274,
+    "textContent": "Build from your real experience.",
+    "detail": "Import resume or LinkedIn text, review it, and get source-grounded suggestions for improvement."
+  },
+  {
+    "id": "feature-15",
+    "startMs": 393274,
+    "endMs": 412238,
+    "textContent": "See your progress over time.",
+    "detail": "Review the application funnel, response rates, weekly goals, and application cadence."
+  },
+  {
+    "id": "demo-disclosure",
+    "startMs": 0,
+    "endMs": 412238,
+    "textContent": "Employer snapshots: Dec 8, 2026 · Fictional applicant & activity · Recorded AI"
+  }
+]

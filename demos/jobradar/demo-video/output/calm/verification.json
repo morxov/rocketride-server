@@ -1,0 +1,406 @@
+{
+  "mode": "calm",
+  "durationMs": 412238,
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "scale": 1,
+  "result": {
+    "applications": 13,
+    "stages": [
+      "interview",
+      "saved",
+      "assessment",
+      "applied",
+      "offer",
+      "closed"
+    ],
+    "primaryStatus": "interview"
+  },
+  "errors": [],
+  "external": [],
+  "downloads": [
+    "Figma-Software-Engineer-Intern-resume.txt",
+    "jobradar-interview.ics"
+  ],
+  "milestones": [
+    {
+      "name": "dashboard",
+      "at": 8959
+    },
+    {
+      "name": "job-matches",
+      "at": 23809
+    },
+    {
+      "name": "role-overview",
+      "at": 32945
+    },
+    {
+      "name": "fit",
+      "at": 62640
+    },
+    {
+      "name": "fit-gaps",
+      "at": 76770
+    },
+    {
+      "name": "keywords",
+      "at": 89588
+    },
+    {
+      "name": "resume-editor",
+      "at": 104220
+    },
+    {
+      "name": "cover-letter",
+      "at": 126951
+    },
+    {
+      "name": "cover-letter-close",
+      "at": 140969
+    },
+    {
+      "name": "application-plan",
+      "at": 155650
+    },
+    {
+      "name": "tracker",
+      "at": 168617
+    },
+    {
+      "name": "manual-capture",
+      "at": 186064
+    },
+    {
+      "name": "email-message",
+      "at": 210348
+    },
+    {
+      "name": "email-review",
+      "at": 223912
+    },
+    {
+      "name": "email-confirmed",
+      "at": 230029
+    },
+    {
+      "name": "alerts",
+      "at": 244299
+    },
+    {
+      "name": "networking",
+      "at": 269180
+    },
+    {
+      "name": "interview-calendar",
+      "at": 279494
+    },
+    {
+      "name": "interview-plan",
+      "at": 295545
+    },
+    {
+      "name": "interview-feedback",
+      "at": 319912
+    },
+    {
+      "name": "answer-bank",
+      "at": 336074
+    },
+    {
+      "name": "assistant",
+      "at": 359407
+    },
+    {
+      "name": "profile-intake",
+      "at": 370392
+    },
+    {
+      "name": "profile-analysis",
+      "at": 393273
+    },
+    {
+      "name": "insights",
+      "at": 412238
+    }
+  ],
+  "chapters": [
+    {
+      "name": "Home",
+      "title": "A clear place to start.",
+      "detail": "New matches, upcoming follow-ups, and application progress in one workspace.",
+      "startMs": 0,
+      "endMs": 8959
+    },
+    {
+      "name": "Job matches",
+      "title": "Find relevant opportunities.",
+      "detail": "Search real company listings. Review match scores, freshness warnings, and merged sources.",
+      "startMs": 8959,
+      "endMs": 32945
+    },
+    {
+      "name": "Explain fit",
+      "title": "Understand the match.",
+      "detail": "See which experience supports the role, and which requirements still need review.",
+      "startMs": 32945,
+      "endMs": 76770
+    },
+    {
+      "name": "Resume tailoring",
+      "title": "Make your experience relevant.",
+      "detail": "Create an editable version for this role. Check keywords without inventing skills or experience.",
+      "startMs": 76770,
+      "endMs": 104221
+    },
+    {
+      "name": "Cover letters",
+      "title": "Start with a role-specific draft.",
+      "detail": "Review and edit the letter before using it. Short cover notes and follow-up drafts are also available.",
+      "startMs": 104221,
+      "endMs": 140970
+    },
+    {
+      "name": "Application plans",
+      "title": "Keep the next steps clear.",
+      "detail": "Save the role, record your application, and organize deadlines, priorities, and preparation tasks.",
+      "startMs": 140970,
+      "endMs": 155651
+    },
+    {
+      "name": "Job tracker",
+      "title": "See every application stage.",
+      "detail": "Follow roles from Saved through Interview and Offer, with notes, reminders, and CSV export.",
+      "startMs": 155651,
+      "endMs": 168618
+    },
+    {
+      "name": "Manual capture",
+      "title": "Bring a role from any job board.",
+      "detail": "Save its public URL and description so the posting stays available in your workspace.",
+      "startMs": 168618,
+      "endMs": 189350
+    },
+    {
+      "name": "Recruiting email",
+      "title": "Turn an update into a next step.",
+      "detail": "Read a sample interview invitation, review the proposed change, then confirm the tracker update.",
+      "startMs": 189350,
+      "endMs": 230029
+    },
+    {
+      "name": "Role alerts",
+      "title": "Keep relevant roles in view.",
+      "detail": "Set score and age preferences. Review saved alerts and jump to a role, resume, or cover letter.",
+      "startMs": 230029,
+      "endMs": 244299
+    },
+    {
+      "name": "Networking",
+      "title": "Follow up thoughtfully.",
+      "detail": "Keep contacts and follow-up dates together. Draft outreach from your own experience for review.",
+      "startMs": 244299,
+      "endMs": 269181
+    },
+    {
+      "name": "Interview preparation",
+      "title": "Arrive with a plan.",
+      "detail": "Keep interview dates, download a calendar event, and practice using evidence from your resume.",
+      "startMs": 269181,
+      "endMs": 319912
+    },
+    {
+      "name": "Answer bank",
+      "title": "Reuse your strongest examples.",
+      "detail": "Save application answers, adapt them to a role, and copy or download the version you have reviewed.",
+      "startMs": 319912,
+      "endMs": 336074
+    },
+    {
+      "name": "Search assistant",
+      "title": "Ask with your search in context.",
+      "detail": "Get guidance based on your matches, applications, and reminders, with you deciding what happens next.",
+      "startMs": 336074,
+      "endMs": 359408
+    },
+    {
+      "name": "Profile and preferences",
+      "title": "Build from your real experience.",
+      "detail": "Import resume or LinkedIn text, review it, and get source-grounded suggestions for improvement.",
+      "startMs": 359408,
+      "endMs": 393274
+    },
+    {
+      "name": "Search insights",
+      "title": "See your progress over time.",
+      "detail": "Review the application funnel, response rates, weekly goals, and application cadence.",
+      "startMs": 393274,
+      "endMs": 412238
+    }
+  ],
+  "readingHolds": [
+    {
+      "name": "dashboard",
+      "startMs": 957,
+      "endMs": 8958,
+      "requestedSeconds": 8
+    },
+    {
+      "name": "job-matches",
+      "startMs": 15808,
+      "endMs": 23809,
+      "requestedSeconds": 8
+    },
+    {
+      "name": "role-overview",
+      "startMs": 25944,
+      "endMs": 32945,
+      "requestedSeconds": 7
+    },
+    {
+      "name": "fit",
+      "startMs": 37638,
+      "endMs": 62640,
+      "requestedSeconds": 25
+    },
+    {
+      "name": "fit-gaps",
+      "startMs": 64769,
+      "endMs": 76770,
+      "requestedSeconds": 12
+    },
+    {
+      "name": "keywords",
+      "startMs": 81586,
+      "endMs": 89588,
+      "requestedSeconds": 8
+    },
+    {
+      "name": "resume-editor",
+      "startMs": 94219,
+      "endMs": 104220,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "cover-letter",
+      "startMs": 108950,
+      "endMs": 126951,
+      "requestedSeconds": 18
+    },
+    {
+      "name": "cover-letter-close",
+      "startMs": 128968,
+      "endMs": 140969,
+      "requestedSeconds": 12
+    },
+    {
+      "name": "application-plan",
+      "startMs": 146648,
+      "endMs": 155650,
+      "requestedSeconds": 9
+    },
+    {
+      "name": "tracker",
+      "startMs": 158617,
+      "endMs": 168617,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "manual-capture",
+      "startMs": 179064,
+      "endMs": 186064,
+      "requestedSeconds": 7
+    },
+    {
+      "name": "email-message",
+      "startMs": 196348,
+      "endMs": 210348,
+      "requestedSeconds": 14
+    },
+    {
+      "name": "email-review",
+      "startMs": 213912,
+      "endMs": 223912,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "email-confirmed",
+      "startMs": 226028,
+      "endMs": 230029,
+      "requestedSeconds": 4
+    },
+    {
+      "name": "alerts",
+      "startMs": 234298,
+      "endMs": 244298,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "networking",
+      "startMs": 251179,
+      "endMs": 269180,
+      "requestedSeconds": 18
+    },
+    {
+      "name": "interview-calendar",
+      "startMs": 272494,
+      "endMs": 279494,
+      "requestedSeconds": 7
+    },
+    {
+      "name": "interview-plan",
+      "startMs": 285543,
+      "endMs": 295545,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "interview-feedback",
+      "startMs": 301910,
+      "endMs": 319912,
+      "requestedSeconds": 18
+    },
+    {
+      "name": "answer-bank",
+      "startMs": 326073,
+      "endMs": 336074,
+      "requestedSeconds": 10
+    },
+    {
+      "name": "assistant",
+      "startMs": 341407,
+      "endMs": 359407,
+      "requestedSeconds": 18
+    },
+    {
+      "name": "profile-intake",
+      "startMs": 362392,
+      "endMs": 370392,
+      "requestedSeconds": 8
+    },
+    {
+      "name": "profile-analysis",
+      "startMs": 375271,
+      "endMs": 393273,
+      "requestedSeconds": 18
+    },
+    {
+      "name": "insights",
+      "startMs": 396238,
+      "endMs": 412238,
+      "requestedSeconds": 16
+    }
+  ],
+  "cursorClicks": 46,
+  "renderer": "OpenScreen 2.4.0 native compositor",
+  "seconds": 412.233333,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "audioTracks": 0,
+  "cursorSamples": 2163,
+  "cursorFollowingZooms": 0,
+  "zoomRegions": 3,
+  "sizeBytes": 15828558
+}
