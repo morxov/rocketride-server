@@ -1,0 +1,24 @@
+JORDAN LEE
+Fictional demo candidate | jordan.lee@example.com | Santa Clara, CA
+
+EDUCATION
+Santa Clara University | BS Computer Science | Expected June 2027
+Relevant coursework: Data Structures, Algorithms, Databases, Computer Networks.
+
+PROJECTS
+CampusConnect | React, TypeScript, Python, PostgreSQL
+Built a React dashboard used by 200 students to find campus events.
+Created a Python data pipeline for lab sensor data.
+Implemented REST APIs and PostgreSQL queries for event search.
+Added automated tests and GitHub Actions for repeatable releases.
+
+EXPERIENCE
+Student Developer | University computing lab | September 2025 to June 2026
+Built internal Python tools for cleaning research datasets.
+Worked with a four-person team to review code and document releases.
+
+SKILLS
+Python, TypeScript, JavaScript, React, SQL, PostgreSQL, Git, GitHub Actions, REST APIs, data structures, algorithms.
+
+TARGET
+Software engineering and data internships in the San Francisco Bay Area or remote.

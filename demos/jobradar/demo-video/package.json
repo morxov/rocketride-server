@@ -1,0 +1,15 @@
+{
+	"name": "jobradar-demo-video",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"prepare-data": "node --env-file=../.env prepare.mjs",
+		"preview": "node build.mjs --serve",
+		"capture": "node capture.mjs",
+		"render": "python3 render.py"
+	},
+	"devDependencies": {
+		"esbuild": "0.27.0",
+		"playwright": "1.58.2"
+	}
+}

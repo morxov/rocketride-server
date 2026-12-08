@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+body { background: #071e24; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.film { height: 1080px; padding: 26px 64px 0; color: #f4fbf9; background: radial-gradient(ellipse at 83% 1%, #16434a 0, transparent 58%), #071e24; }
+.film-top { height: 60px; display: flex; align-items: flex-start; justify-content: space-between; }
+.film-wordmark { font-size: 28px; font-weight: 720; letter-spacing: -1px; display: flex; align-items: center; gap: 10px; }
+.film-mark { color: #a6f0d7; font-size: 36px; line-height: 30px; }
+.film-top-right { font-size: 11px; letter-spacing: 2px; color: #afc8ca; padding-top: 9px; }
+.film-top-right span { margin-left: 24px; border: 1px solid #416166; border-radius: 20px; padding: 7px 13px; }
+.film-window { height: 786px; border: 1px solid #54777b; border-radius: 15px; overflow: hidden; box-shadow: 0 26px 60px #0005; background: white; }
+.film-chrome { height: 32px; display: flex; align-items: center; gap: 7px; background: #ecf0f2; color: #68767c; padding: 0 14px; font-size: 10px; border-bottom: 1px solid #dde5e8; }
+.film-chrome i { width: 7px; height: 7px; background: #c1cdd0; border-radius: 50%; }
+.film-chrome span { margin-left: 16px; }
+.film-chrome b { margin-left: auto; font-weight: 600; font-size: 9px; letter-spacing: 1px; }
+.film-app { width: 100%; height: calc(100% - 32px); position: relative; overflow: hidden; }
+.film-caption { height: 164px; display: flex; align-items: center; gap: 25px; padding-top: 6px; }
+.film-step { font-size: 42px; color: #a6f0d7; font-weight: 300; letter-spacing: -2px; min-width: 89px; }
+.film-step span { font-size: 15px; color: #78979b; letter-spacing: 0; padding-left: 7px; }
+.film-tag { font-size: 10px; font-weight: 650; letter-spacing: 2.3px; color: #a6f0d7; margin-bottom: 10px; }
+.film-caption h1 { margin: 0 0 9px; font-weight: 650; font-size: 38px; line-height: 1.1; letter-spacing: -1.2px; }
+.film-caption p { margin: 0; color: #b2c9cd; font-size: 17px; }
+.film-powered { margin-left: auto; color: #a6bdc1; font-size: 11px; line-height: 1.7; text-align: right; padding-left: 22px; }
+.film-powered strong { color: white; font-size: 17px; font-weight: 650; }
+.film-disclosure { border-top: 1px solid #26454a; font-size: 10px; letter-spacing: .25px; padding-top: 12px; color: #8facb1; }
+.film-app .jr-topbar { min-height: 65px; }
+/* Preserve the app layout while increasing legibility for the film. */
+.film-app .jr-app { font-size: 14px; }
+.film-app .jr-content { isolation: isolate; }

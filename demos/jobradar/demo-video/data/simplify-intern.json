@@ -1,0 +1,487 @@
+[
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Stripe",
+    "id": "7e914cf5-64bf-41bb-a680-71b7d7df80f6",
+    "title": "Software Engineer Intern - Summer or Winter",
+    "active": true,
+    "terms": [
+      "Summer 2026",
+      "Winter 2027"
+    ],
+    "date_updated": 1788254249,
+    "date_posted": 1788254097,
+    "url": "https://stripe.com/jobs/search?gh_jid=8128745",
+    "locations": [
+      "Seattle, WA",
+      "SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Stripe",
+    "id": "7bce6045-fde1-44d3-b2cc-1f56ae0dec16",
+    "title": "Software Engineer Intern - Summer or Winter",
+    "active": true,
+    "terms": [
+      "Summer 2026",
+      "Winter 2027"
+    ],
+    "date_updated": 1788254244,
+    "date_posted": 1788254093,
+    "url": "https://stripe.com/jobs/search?gh_jid=8130805",
+    "locations": [
+      "Toronto, ON, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Stripe",
+    "id": "5bef05c2-8d0b-497e-9bfe-64ff4e8045d0",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Winter 2026"
+    ],
+    "date_updated": 1788254243,
+    "date_posted": 1788254096,
+    "url": "https://stripe.com/jobs/search?gh_jid=8130867",
+    "locations": [
+      "London, UK"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Figma",
+    "id": "c0de0a9c-5b04-458f-942a-5c88c3747d9f",
+    "title": "Software Engineer Intern - Multiple Teams",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1789415281,
+    "date_posted": 1789415235,
+    "url": "https://boards.greenhouse.io/figma/jobs/6152695004",
+    "locations": [
+      "London, UK"
+    ],
+    "company_url": "https://simplify.jobs/c/Figma",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": []
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Figma",
+    "id": "34ec0b27-bbab-4d78-9eb3-2900f2f91255",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1789415281,
+    "date_posted": 1789415235,
+    "url": "https://boards.greenhouse.io/figma/jobs/6143238004",
+    "locations": [
+      "SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Figma",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": []
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Figma",
+    "id": "e3f3f004-23e7-439a-ab30-792358e16b7f",
+    "title": "Data Science Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1790031388,
+    "date_posted": 1790030340,
+    "url": "https://boards.greenhouse.io/figma/jobs/6200626004",
+    "locations": [
+      "SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Figma",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "PhD"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Cloudflare",
+    "id": "adc756c8-eec3-41e4-b9a6-a13e34b5768f",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Winter 2027",
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "date_updated": 1790645761,
+    "date_posted": 1790645643,
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8199958",
+    "locations": [
+      "Austin, TX"
+    ],
+    "company_url": "https://simplify.jobs/c/Cloudflare",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Stripe",
+    "id": "48975da5-2bb2-4457-8702-de4898cd805e",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1790807772,
+    "date_posted": 1790806682,
+    "url": "https://stripe.com/jobs/search?gh_jid=8241260",
+    "locations": [
+      "Seattle, WA",
+      "SF"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": []
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "c8b772fa-9433-4ff4-8516-2c6249a464dd",
+    "title": "Data Scientist Intern",
+    "active": true,
+    "terms": [
+      "Winter 2026"
+    ],
+    "date_updated": 1790894345,
+    "date_posted": 1790893238,
+    "url": "https://stripe.com/jobs/search?gh_jid=8194283",
+    "locations": [
+      "Seattle, WA",
+      "South SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "PhD"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "8d662f47-4018-4534-bc0e-e3a416371581",
+    "title": "Data Analyst Intern",
+    "active": true,
+    "terms": [
+      "Spring 2027",
+      "Summer 2028"
+    ],
+    "date_updated": 1790894332,
+    "date_posted": 1790893239,
+    "url": "https://stripe.com/jobs/search?gh_jid=8194287",
+    "locations": [
+      "Toronto, ON, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "d9bb2856-f02d-4539-b7c0-81e9ade1a86b",
+    "title": "Data Scientist Intern",
+    "active": true,
+    "terms": [
+      "Winter 2026"
+    ],
+    "date_updated": 1790894332,
+    "date_posted": 1790893237,
+    "url": "https://stripe.com/jobs/search?gh_jid=8194285",
+    "locations": [
+      "Toronto, ON, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "PhD"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "cb963062-e51b-4ae6-999e-695c504dfd52",
+    "title": "Data Analyst Intern",
+    "active": true,
+    "terms": [
+      "Winter 2026"
+    ],
+    "date_updated": 1790894336,
+    "date_posted": 1790893241,
+    "url": "https://stripe.com/jobs/search?gh_jid=8194291",
+    "locations": [
+      "Seattle, WA",
+      "South SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Databricks",
+    "id": "956eedbe-799d-459b-8556-9184a7f7f706",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1790981017,
+    "date_posted": 1790980536,
+    "url": "https://boards.greenhouse.io/embed/job_app?token=8847738002",
+    "locations": [
+      "London, UK"
+    ],
+    "company_url": "https://simplify.jobs/c/Databricks",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Cloudflare",
+    "id": "a5aa21ec-f587-41ab-bbf9-c451cbfe777b",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Winter 2027",
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "date_updated": 1791268921,
+    "date_posted": 1791268771,
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8245211",
+    "locations": [
+      "London, UK"
+    ],
+    "company_url": "https://simplify.jobs/c/Cloudflare",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Databricks",
+    "id": "3c4fd433-d0f1-4616-9949-70e4b7c5c452",
+    "title": "Software Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1791843521,
+    "date_posted": 1791843397,
+    "url": "https://boards.greenhouse.io/embed/job_app?token=6865687002",
+    "locations": [
+      "SF",
+      "Bellevue, WA",
+      "Mountain View, CA",
+      "Vancouver, BC, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Databricks",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Databricks",
+    "id": "515b2729-7d1c-4f5f-9e8d-a071384a10a2",
+    "title": "Data Science Intern",
+    "active": true,
+    "terms": [
+      "N/A"
+    ],
+    "date_updated": 1792706762,
+    "date_posted": 1792706754,
+    "url": "https://boards.greenhouse.io/embed/job_app?token=6866538002",
+    "locations": [
+      "SF",
+      "Mountain View, CA"
+    ],
+    "company_url": "https://simplify.jobs/c/Databricks",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Master's",
+      "PhD"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "6fc8c909-a182-4271-9fc0-a166d5865190",
+    "title": "Machine Learning Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1793399973,
+    "date_posted": 1793377168,
+    "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+    "locations": [
+      "Seattle, WA",
+      "SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "PhD"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "8cb5c0c9-c8bc-426f-a7e3-9aa6f16b2ca5",
+    "title": "Machine Learning Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1793399974,
+    "date_posted": 1793377166,
+    "url": "https://stripe.com/jobs/search?gh_jid=8333074",
+    "locations": [
+      "Seattle, WA",
+      "SF",
+      "NYC"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "AI/ML/Data",
+    "company_name": "Stripe",
+    "id": "3c01910e-62c4-436d-bf21-c18b130a7882",
+    "title": "Machine Learning Engineer Intern",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1793399973,
+    "date_posted": 1793377161,
+    "url": "https://stripe.com/jobs/search?gh_jid=8333122",
+    "locations": [
+      "Toronto, ON, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Stripe",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Master's"
+    ]
+  },
+  {
+    "source": "Simplify",
+    "category": "Software",
+    "company_name": "Roblox",
+    "id": "dd7e4a73-a780-435c-a813-3c63f5bf274f",
+    "title": "Software Engineer Intern - Engine",
+    "active": true,
+    "terms": [
+      "Summer 2027"
+    ],
+    "date_updated": 1795044820,
+    "date_posted": 1795030623,
+    "url": "https://careers.roblox.com/jobs/8386080?gh_jid=8386080",
+    "locations": [
+      "Vancouver, BC, Canada"
+    ],
+    "company_url": "https://simplify.jobs/c/Roblox",
+    "is_visible": true,
+    "sponsorship": "Other",
+    "degrees": [
+      "Bachelor's",
+      "Master's"
+    ]
+  }
+]

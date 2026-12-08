@@ -1,0 +1,21 @@
+{
+  "seconds": 45,
+  "shots": 20,
+  "pageErrors": [],
+  "externalRequests": [],
+  "recordedAt": "2026-12-08T21:26:35.077Z",
+  "trackerUpdatedFromSeededEmail": true,
+  "downloads": [
+    "tailored-resume.txt",
+    "applications.csv",
+    "interview.ics"
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": "30/1",
+  "duration": "45.000000",
+  "audioTracks": 0,
+  "sizeBytes": 3265208
+}

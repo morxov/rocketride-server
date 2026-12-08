@@ -1,0 +1,21 @@
+// The film uses stock shell UI. Only account connection and host chrome differ.
+import React from 'react';
+import { demoClient } from './client';
+export { Button } from '../apps/jobradar-ui/node_modules/shell/dist/components/button/Button';
+export { Banner } from '../apps/jobradar-ui/node_modules/shell/dist/components/banner/Banner';
+export { StatusBadge } from '../apps/jobradar-ui/node_modules/shell/dist/components/status-badge/StatusBadge';
+export { EmptyState } from '../apps/jobradar-ui/node_modules/shell/dist/components/empty-state/EmptyState';
+export { InputField } from '../apps/jobradar-ui/node_modules/shell/dist/components/input-field/InputField';
+export { ToggleGroup } from '../apps/jobradar-ui/node_modules/shell/dist/components/toggle-group/ToggleGroup';
+export { Chip, ChipAdd } from '../apps/jobradar-ui/node_modules/shell/dist/components/chip/Chip';
+export { DropZone } from '../apps/jobradar-ui/node_modules/shell/dist/components/drop-zone/DropZone';
+export { Section, LabelValue } from '../apps/jobradar-ui/node_modules/shell/dist/components/section/Section';
+export { DetailPanel } from '../apps/jobradar-ui/node_modules/shell/dist/components/detail-panel/DetailPanel';
+export { PanelTabBody } from '../apps/jobradar-ui/node_modules/shell/dist/components/detail-panel/PanelTabBody';
+export { TabControl } from '../apps/jobradar-ui/node_modules/shell/dist/components/tab-control/TabControl';
+export { ConfirmDialog } from '../apps/jobradar-ui/node_modules/shell/dist/components/modal/ConfirmDialog';
+export { ChatView } from '../apps/jobradar-ui/node_modules/shell/dist/components/chat/ChatView';
+export { MarkdownRenderer } from '../apps/jobradar-ui/node_modules/shell/dist/components/chat/components/MarkdownRenderer';
+export { useDebouncedValue } from '../apps/jobradar-ui/node_modules/shell/dist/hooks/useDebouncedValue';
+export const useShellConnection = () => ({ client: demoClient, isConnected: true, statusMessage: null });
+export const AppLayout = ({ children }: { children: React.ReactNode }) => <div style={{ height: '100%', width: '100%' }}>{children}</div>;

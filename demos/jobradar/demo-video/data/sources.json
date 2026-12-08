@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.849Z",
+    "kind": "employer board"
+  },
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/figma/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.710Z",
+    "kind": "employer board"
+  },
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/roblox/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.735Z",
+    "kind": "employer board"
+  },
+  {
+    "url": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.849Z",
+    "kind": "employer board"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
+    "retrievedAt": "2026-12-08T21:16:51.213Z",
+    "kind": "community list"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json",
+    "retrievedAt": "2026-12-08T21:16:51.240Z",
+    "kind": "community list"
+  }
+]

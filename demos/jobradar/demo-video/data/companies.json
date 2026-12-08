@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "databricks",
+    "name": "Databricks",
+    "source": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.849Z",
+    "jobs": [
+      {
+        "id": 6866538002,
+        "title": "Data Science Intern (2027 Start)",
+        "absolute_url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6866538002",
+        "location": {
+          "name": "Mountain View, California; San Francisco, California"
+        },
+        "first_published": "2023-08-17T17:41:34-04:00",
+        "updated_at": "2026-12-04T04:21:30-05:00",
+        "content": "Databricks seeks a Data Science Intern for Mountain View or San Francisco. Responsibilities include analyzing business data, applying data science methodologies, managing projects end-to-end, and presenting insights to stakeholders. Requirements include graduation in fall 2027 or spring 2028 with a Master's or PhD in a quantitative field, ability to work with SQL and Python, and experience with statistical and machine learning methods.",
+        "company_name": "Databricks"
+      },
+      {
+        "id": 6865687002,
+        "title": "Software Engineering Intern (2027)",
+        "absolute_url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002",
+        "location": {
+          "name": "Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada"
+        },
+        "first_published": "2023-08-04T12:18:37-04:00",
+        "updated_at": "2026-12-04T04:21:30-05:00",
+        "content": "As a Software Engineering Intern, you will work with a team to build and manage features end-to-end for the Databricks platform. \n\nRequirements include pursuing a Computer Science or related degree, implementation skills in a general-purpose programming language such as Python, Java, or C++, and knowledge of algorithms, data structures, and object-oriented programming principles.",
+        "company_name": "Databricks"
+      }
+    ]
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "source": "https://boards-api.greenhouse.io/v1/boards/figma/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.710Z",
+    "jobs": [
+      {
+        "id": 6143238004,
+        "title": "Software Engineer Intern (Summer 2027)",
+        "absolute_url": "https://boards.greenhouse.io/figma/jobs/6143238004?gh_jid=6143238004",
+        "location": {
+          "name": "San Francisco, CA \u2022 New York, NY"
+        },
+        "first_published": "2026-09-14T13:36:20-04:00",
+        "updated_at": "2026-10-27T13:40:12-04:00",
+        "content": "Figma is seeking software engineering interns for product, backend/infrastructure, and security engineering teams to build features, tools, or systems. \n\nDuties include collaborating with engineers and cross-functional teams, building and maintaining tests, features, or infrastructure, participating in code reviews, and shipping projects. \n\nRequirements include experience writing clean code in languages like JavaScript or Python, understanding data structures and algorithms, and communicating effectively.",
+        "company_name": "Figma"
+      }
+    ]
+  },
+  {
+    "slug": "roblox",
+    "name": "Roblox",
+    "source": "https://boards-api.greenhouse.io/v1/boards/roblox/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.735Z",
+    "jobs": [
+      {
+        "id": 8386080,
+        "title": "[Summer 2027 Canada] Software Engineer Intern, Engine",
+        "absolute_url": "https://careers.roblox.com/jobs/8386080?gh_jid=8386080",
+        "location": {
+          "name": "Vancouver, British Columbia, Canada"
+        },
+        "first_published": "2026-11-18T14:37:03-05:00",
+        "updated_at": "2026-12-01T02:33:36-05:00",
+        "content": "As a Software Engineer Intern on the Engine team in Vancouver, you will contribute code to a proprietary game engine across rendering, geometry, avatar, or physics. You will complete a 12-week project from design to implementation and present your work. Requirements include pursuing a technical degree, proficiency in C++, and familiarity with 3D math, numerical methods, physics, or computer graphics.",
+        "company_name": "Roblox"
+      }
+    ]
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare",
+    "source": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs",
+    "retrievedAt": "2026-12-08T21:16:16.849Z",
+    "jobs": [
+      {
+        "id": 8245197,
+        "title": "Software Engineer Intern (2027)",
+        "absolute_url": "https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197",
+        "location": {
+          "name": "In-Office"
+        },
+        "first_published": "2026-10-05T22:42:06-04:00",
+        "updated_at": "2026-12-04T14:24:15-05:00",
+        "content": "This full-time engineering internship requires pursuing a relevant degree and committing to an in-person schedule. Interns ship and deliver software projects over 12 to 14 weeks, work with mentors and cross-functional teams, and present outcomes. Technologies mentioned in the posting include TypeScript, JavaScript, Go, Rust, C/C++, and Python. Candidates should demonstrate critical thinking, curiosity, and a drive to learn new technologies.",
+        "company_name": "Cloudflare"
+      },
+      {
+        "id": 8199958,
+        "title": "Software Engineer Intern (2027) - Austin, TX",
+        "absolute_url": "https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958",
+        "location": {
+          "name": "In-Office"
+        },
+        "first_published": "2026-09-16T21:57:53-04:00",
+        "updated_at": "2026-12-04T14:24:15-05:00",
+        "content": "This intern role involves shipping software projects over 12 to 14 weeks with a mentor, working cross-functionally, and presenting final projects. Candidates must pursue a relevant degree, commit full-time for 12 weeks, and work in-office. Technologies mentioned in the posting include TypeScript, JavaScript, Go, Rust, C/C++, and Python.",
+        "company_name": "Cloudflare"
+      }
+    ]
+  }
+]
