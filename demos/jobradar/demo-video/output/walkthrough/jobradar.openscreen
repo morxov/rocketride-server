@@ -1,0 +1,107 @@
+{
+  "version": 2,
+  "media": {
+    "screenVideoPath": "/Users/aidenbuck/Documents/ChatGPT/jobradar/demos/jobradar/demo-video/output/walkthrough/jobradar-recording.mp4",
+    "cursorCaptureMode": "editable-overlay"
+  },
+  "editor": {
+    "wallpaper": "#e9edf5",
+    "wallpaperMotion": "none",
+    "padding": 30,
+    "borderRadius": 16,
+    "shadowIntensity": 0.35,
+    "backgroundBlur": 0,
+    "motionBlurAmount": 0.18,
+    "depthOfField": false,
+    "frame": "none",
+    "aspectRatio": "16:9",
+    "formatFollowCursor": false,
+    "cursorTheme": "default",
+    "cursorSize": 1.8,
+    "cursorSmoothing": 0.28,
+    "cursorMotionBlur": 0.2,
+    "cursorClickBounce": 0.9,
+    "cursorAlwaysArrow": true,
+    "autoFocusAll": false,
+    "autoZoomEnabled": true,
+    "zoomRegions": [
+      {
+        "id": "focus-0",
+        "startMs": 4500,
+        "endMs": 7200,
+        "focus": {
+          "cx": 0.74,
+          "cy": 0.4
+        },
+        "focusMode": "auto",
+        "source": "manual",
+        "depth": 2
+      },
+      {
+        "id": "focus-1",
+        "startMs": 8100,
+        "endMs": 15100,
+        "focus": {
+          "cx": 0.74,
+          "cy": 0.58
+        },
+        "focusMode": "auto",
+        "source": "manual",
+        "depth": 2
+      },
+      {
+        "id": "focus-2",
+        "startMs": 19100,
+        "endMs": 24300,
+        "focus": {
+          "cx": 0.69,
+          "cy": 0.55
+        },
+        "focusMode": "auto",
+        "source": "manual",
+        "depth": 2
+      },
+      {
+        "id": "focus-3",
+        "startMs": 27400,
+        "endMs": 32300,
+        "focus": {
+          "cx": 0.55,
+          "cy": 0.6
+        },
+        "focusMode": "auto",
+        "source": "manual",
+        "depth": 2
+      },
+      {
+        "id": "focus-4",
+        "startMs": 34900,
+        "endMs": 39300,
+        "focus": {
+          "cx": 0.52,
+          "cy": 0.52
+        },
+        "focusMode": "auto",
+        "source": "manual",
+        "depth": 2
+      },
+      {
+        "id": "focus-5",
+        "startMs": 41200,
+        "endMs": 43800,
+        "focus": {
+          "cx": 0.52,
+          "cy": 0.5
+        },
+        "focusMode": "manual",
+        "source": "manual",
+        "depth": 1
+      }
+    ],
+    "annotationRegions": [],
+    "trimRegions": [],
+    "speedRegions": [],
+    "exportFormat": "mp4",
+    "exportQuality": "good"
+  }
+}

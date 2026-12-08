@@ -1,0 +1,68 @@
+{
+  "result": {
+    "applications": 13,
+    "stages": [
+      "interview",
+      "saved",
+      "assessment",
+      "applied",
+      "offer",
+      "closed"
+    ],
+    "primaryStatus": "interview"
+  },
+  "errors": [],
+  "external": [],
+  "downloads": [
+    "Figma-Software-Engineer-Intern-resume.txt"
+  ],
+  "milestones": [
+    {
+      "name": "Dashboard",
+      "at": 1
+    },
+    {
+      "name": "Real role and fit explanation",
+      "at": 6443
+    },
+    {
+      "name": "Tailored resume, keyword audit and export",
+      "at": 10103
+    },
+    {
+      "name": "Cover letter and application checklist",
+      "at": 14312
+    },
+    {
+      "name": "Manual capture saved to tracker",
+      "at": 19861
+    },
+    {
+      "name": "Email update confirmed",
+      "at": 24009
+    },
+    {
+      "name": "Alerts, networking and interview practice",
+      "at": 32897
+    },
+    {
+      "name": "Answer bank, assistant and profile analysis",
+      "at": 38990
+    },
+    {
+      "name": "Search insights",
+      "at": 41071
+    }
+  ],
+  "cursorClicks": 46,
+  "renderer": "OpenScreen 2.4.0 native compositor",
+  "seconds": 45,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "audioTracks": 0,
+  "cursorSamples": 543,
+  "cursorFollowingZooms": 5,
+  "zoomRegions": 6,
+  "sizeBytes": 16657403
+}

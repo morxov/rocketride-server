@@ -9,10 +9,10 @@ and run locally or on RocketRide Cloud **without a Redis node**.
 
 ## Interface
 
-The [45-second silent product demo](../../demo-video/README.md) reuses these
+The [45-second cursor-following product demo](../../demo-video/README.md) reuses these
 screens with public employer snapshots, a fictional applicant's activity, and
 recorded writer output in an isolated in-memory account. Its source, seed data,
-renderer and finished MP4 live in `../../demo-video/`.
+cursor capture, OpenScreen project and finished MP4 live in `../../demo-video/`.
 
 The interface follows Simplify's product layout: white top navigation, a cyan
 welcome area, pastel summary cards, and a job list beside its selected role.

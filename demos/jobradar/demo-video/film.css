@@ -26,3 +26,7 @@ body { background: #071e24; font-family: -apple-system, BlinkMacSystemFont, 'Seg
 /* Preserve the app layout while increasing legibility for the film. */
 .film-app .jr-app { font-size: 14px; }
 .film-app .jr-content { isolation: isolate; }
+.walkthrough-mode, .walkthrough-mode body, .walkthrough-mode #root { width: 100%; height: 100%; }
+.walkthrough { width: 100%; height: 100%; background: #f7f8fc; }
+.walkthrough-app { width: 100%; height: calc(100% - 22px); }
+.walkthrough-disclosure { height: 22px; display: flex; justify-content: center; align-items: center; color: #72828b; background: #edf1f5; border-top: 1px solid #dfe6eb; font-size: 9px; letter-spacing: .3px; }

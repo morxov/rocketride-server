@@ -4,6 +4,19 @@ import { companies, makeSnapshots, primary, recording } from './seed';
 import internshipRows from './data/simplify-intern.json';
 import graduateRows from './data/simplify-new_grad.json';
 const files = makeSnapshots();
+if (new URLSearchParams(window.location.search).has('walkthrough')) {
+	// The cursor tour demonstrates saving and marking this real role applied.
+	// Start it outside the fictional tracker so these are real UI operations.
+	const file = '.jobradar/v1/user.json';
+	const snapshot = JSON.parse(files.get(file)!);
+	delete snapshot[`app:${primary.fp}`];
+	delete snapshot['remind:followup'];
+	const career = JSON.parse(snapshot.career.value);
+	const otherInterview = Object.entries(snapshot).filter(([key]) => key.startsWith('app:')).map(([, row]) => JSON.parse((row as { value: string }).value)).find(item => item.status === 'interview');
+	if (otherInterview) career.interviews = career.interviews.map(event => ({ ...event, jobFp: otherInterview.fp }));
+	snapshot.career.value = JSON.stringify(career);
+	files.set(file, JSON.stringify(snapshot));
+}
 const delay = () => new Promise(resolve => setTimeout(resolve, 180));
 export const demoClient = {
 	async fsReadString(path: string) { if (!files.has(path)) throw new Error('File not found'); return files.get(path)!; },

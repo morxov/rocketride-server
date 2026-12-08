@@ -1,0 +1,205 @@
+[
+  {
+    "id": "label-0",
+    "startMs": 0,
+    "endMs": 7000,
+    "type": "text",
+    "content": "Find your next opportunity.",
+    "textContent": "Find your next opportunity.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "label-1",
+    "startMs": 7000,
+    "endMs": 16000,
+    "type": "text",
+    "content": "Make every application relevant.",
+    "textContent": "Make every application relevant.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "label-2",
+    "startMs": 16000,
+    "endMs": 25000,
+    "type": "text",
+    "content": "Keep every next step organized.",
+    "textContent": "Keep every next step organized.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "label-3",
+    "startMs": 25000,
+    "endMs": 33000,
+    "type": "text",
+    "content": "Prepare for the conversation.",
+    "textContent": "Prepare for the conversation.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "label-4",
+    "startMs": 33000,
+    "endMs": 40000,
+    "type": "text",
+    "content": "Guidance with your search in context.",
+    "textContent": "Guidance with your search in context.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "label-5",
+    "startMs": 40000,
+    "endMs": 45000,
+    "type": "text",
+    "content": "See your progress. Keep moving.",
+    "textContent": "See your progress. Keep moving.",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 94.5
+    },
+    "size": {
+      "width": 85,
+      "height": 4.5
+    },
+    "style": {
+      "fontSize": 28,
+      "fontFamily": "Inter",
+      "fontWeight": "bold",
+      "color": "#263b48",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "fade"
+    },
+    "zIndex": 10
+  },
+  {
+    "id": "demo-disclosure",
+    "startMs": 0,
+    "endMs": 45000,
+    "type": "text",
+    "content": "Employer snapshots: Dec 8, 2026 · Fictional applicant & activity · Recorded AI",
+    "textContent": "Employer snapshots: Dec 8, 2026 · Fictional applicant & activity · Recorded AI",
+    "space": "frame",
+    "position": {
+      "x": 7.5,
+      "y": 0.6
+    },
+    "size": {
+      "width": 85,
+      "height": 2.2
+    },
+    "style": {
+      "fontSize": 11,
+      "fontFamily": "Inter",
+      "fontWeight": "normal",
+      "color": "#647584",
+      "backgroundColor": "transparent",
+      "textAlign": "center",
+      "fontStyle": "normal",
+      "textDecoration": "none",
+      "textAnimation": "none"
+    },
+    "zIndex": 11
+  }
+]
